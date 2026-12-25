@@ -1838,3 +1838,49 @@ window.openAranPhotoZoom = function(src, cap) {
   setInterval(mountDraftsVideos, 600);
 })();
 
+
+/* === РАЗВОРОТ АРАН: МУЗЫКА И ВИДЕО В ЧЕРНОВИКЕ АНРИ === */
+(function(){
+  function mountAranVideoSpread(){
+    var page = document.getElementById("draftsFullPage");
+    if (!page || document.getElementById("aranVideoSpread")) return;
+
+    var box = document.createElement("div");
+    box.id = "aranVideoSpread";
+    box.style.cssText = "grid-column:1 / -1;background:#fffdf8;border:2.5px solid #231f20;border-radius:16px;padding:16px 20px 18px;margin:0 0 18px 0;box-shadow:4px 5px 0 #d92b3a;position:relative";
+
+    function miniCard(title, tag, img, vid, badgeColor){
+      var url = "https:\x2f\x2fyoutu.be\x2f" + vid;
+      return '<a href="' + url + '" target="_blank" rel="noopener" style="text-decoration:none;color:#231f20;background:#fff9ee;border:2px solid #231f20;border-radius:11px;overflow:hidden;display:flex;flex-direction:column;box-shadow:3px 3px 0 ' + badgeColor + ';transition:transform .15s ease" onmouseover="this.style.transform=\'translateY(-2px)\'" onmouseout="this.style.transform=\'none\'">' +
+        '<div style="position:relative;height:132px;background:#231f20;overflow:hidden;border-bottom:2px solid #231f20">' +
+          '<img src="' + img + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">' +
+          '<span style="position:absolute;top:7px;left:7px;background:' + badgeColor + ';color:#fff;font-size:10px;font-weight:900;padding:2px 7px;border-radius:5px;border:1.5px solid #231f20">' + tag + '</span>' +
+          '<span style="position:absolute;right:8px;bottom:8px;background:#d92b3a;color:#fff;font-size:11.5px;font-weight:900;padding:4px 10px;border-radius:999px;border:1.5px solid #231f20;box-shadow:2px 2px 0 #231f20">▶ Смотреть</span>' +
+        '</div>' +
+        '<div style="padding:8px 10px;font-size:13px;font-weight:800;line-height:1.3">' + title + '</div>' +
+      '</a>';
+    }
+
+    box.innerHTML =
+      '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">' +
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
+          '<span style="background:#d92b3a;color:#fff;font-size:11px;font-weight:900;padding:2px 8px;border-radius:5px">✎ ЗАПИСЬ В АЛЬБОМЕ №15 • МУЗЫКА И ВИДЕО</span>' +
+          '<span style="font-size:12.5px;color:#7a6e65;font-weight:700">Аран Хирано (Анри)</span>' +
+        '</div>' +
+        '<span style="background:#fff4d2;border:1.5px solid #231f20;border-radius:6px;padding:2px 8px;font-size:11.5px;font-weight:800">★ Выпуск от OkamiSlay</span>' +
+      '</div>' +
+      '<h3 style="font-size:22px;color:#231f20;margin:2px 0 6px;line-height:1.25">Музыкальный клип про 2026 год и наши разборы Элизабет!</h3>' +
+      '<p style="font-size:13.5px;color:#4a413b;margin:0 0 12px;line-height:1.45">Привет, Лидер! Я вклеила на поля нашего скетчбука три свежих видео: наш дерзкий J-Rock хит про конвейер коллабов (где Юкими пьёт чай в подвале, а Сепия ушёл рыбачить) и два подробных выпуска про Элизабет из Бархатной комнаты — нажимай на любую карточку, чтобы посмотреть! ♥</p>' +
+      '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">' +
+        miniCard("ХИТ 2026: Конвейер коллабов в P5X — Танцующие очки против рыбака Сепии!", "J-ROCK КЛИП", "img/gallery/hd_001.jpg", "Usb11Kpf8Ks", "#d92b3a") +
+        miniCard("Честный трейлер Элизабет. Я сделал это за Атлус!", "МУЗЫКАЛЬНЫЙ ТРЕЙЛЕР", "img/gallery/hd_002.jpg", "bAX-mJNfjuc", "#3d9cb3") +
+        miniCard("Элизабет в P5X — Стоит ли крутить без А1? (Обзор и тесты)", "ГАЙД И ТЕСТЫ P3R", "img/gallery/hd_003.jpg", "3p_gDcm_7bE", "#d9822b") +
+      '</div>';
+
+    var target = page.querySelector(".drafts-grid, [style*='grid-template-columns']");
+    if (target && target.parentNode) target.parentNode.insertBefore(box, target);
+    else page.appendChild(box);
+  }
+
+  setInterval(mountAranVideoSpread, 500);
+})();
