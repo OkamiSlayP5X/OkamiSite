@@ -1779,65 +1779,6 @@ window.openAranPhotoZoom = function(src, cap) {
 
 
 
-/* === МУЗЫКАЛЬНЫЙ И ВИДЕО-УГОЛОК В ЧЕРНОВИКЕ АНРИ === */
-(function(){
-  function yt(id){ return "https:\x2f\https://youtube.com\x2fembed\x2f" + id; }
-  function mountDraftsVideos(){
-    var page = document.getElementById("draftsFullPage");
-    if (!page || document.getElementById("aranDraftsVideoCorner")) return;
-
-    var wrap = document.createElement("div");
-    wrap.id = "aranDraftsVideoCorner";
-    wrap.style.cssText = "grid-column:1 / -1;background:linear-gradient(135deg,#fffdf8 0%,#fff2f4 55%,#fff8e4 100%);border:2.5px solid #231f20;border-radius:14px;padding:18px 20px;margin:0 0 22px 0;box-shadow:5px 6px 0 #d92b3a";
-
-    wrap.innerHTML = [
-      '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px">',
-        '<div>',
-          '<span style="background:#d92b3a;color:#fff;font-size:11.5px;font-weight:900;padding:2px 9px;border-radius:6px">🎬 КЛИПЫ И РАЗБОРЫ • OKAMISLAY</span>',
-          '<h3 style="font-size:26px;color:#231f20;margin:4px 0 0">🎵 Музыкальный и видео-уголок Аран</h3>',
-        '</div>',
-        '<span style="font-size:13px;color:#6e6259;font-weight:700">Смотри прямо в скетчбуке без перехода!</span>',
-      '</div>',
-      '<div style="background:#fffdf8;border:2.5px solid #231f20;border-radius:12px;padding:14px;margin-bottom:14px;box-shadow:4px 4px 0 #231f20">',
-        '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">',
-          '<b style="font-size:17px;color:#d92b3a">🔥 ХИТ 2026: Конвейер коллабов в P5X — Танцующие очки против рыбака Сепии!</b>',
-          '<span style="background:#ffe07d;border:1.5px solid #231f20;border-radius:6px;padding:1px 8px;font-size:11.5px;font-weight:800">J-ROCK AMV • ИТОГИ 2026</span>',
-        '</div>',
-        '<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;border:2px solid #231f20;background:#181514">',
-          '<iframe loading="lazy" src="' + yt("Usb11Kpf8Ks") + '" title="ХИТ 2026: Конвейер коллабов в P5X" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%"></iframe>',
-        '</div>',
-      '</div>',
-      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px">',
-        '<div style="background:#fffdf8;border:2px solid #231f20;border-radius:12px;padding:12px;box-shadow:3px 4px 0 #3d9cb3">',
-          '<div style="font-weight:800;font-size:14.5px;color:#231f20;margin-bottom:8px">🎭 Честный трейлер Элизабет (Бархатный лифт)</div>',
-          '<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;border:1.5px solid #231f20;background:#181514">',
-            '<iframe loading="lazy" src="' + yt("bAX-mJNfjuc") + '" title="Честный трейлер Элизабет" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%"></iframe>',
-          '</div>',
-        '</div>',
-        '<div style="background:#fffdf8;border:2px solid #231f20;border-radius:12px;padding:12px;box-shadow:3px 4px 0 #f0b429">',
-          '<div style="font-weight:800;font-size:14.5px;color:#231f20;margin-bottom:8px">📖 Элизабет в P5X — Стоит ли крутить без А1?</div>',
-          '<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;border:1.5px solid #231f20;background:#181514">',
-            '<iframe loading="lazy" src="' + yt("3p_gDcm_7bE") + '" title="Обзор Элизабет P5X" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%"></iframe>',
-          '</div>',
-        '</div>',
-      '</div>'
-    ].join("");
-
-    var grid = page.querySelector(".drafts-grid, [style*='grid-template-columns']");
-    if (grid && grid.parentNode) {
-      grid.parentNode.insertBefore(wrap, grid);
-    } else {
-      var anchor = page.querySelector("h3");
-      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(wrap, anchor);
-      else page.insertBefore(wrap, page.firstChild);
-    }
-  }
-
-  var obs = new MutationObserver(mountDraftsVideos);
-  obs.observe(document.body, { childList: true, subtree: true });
-  setInterval(mountDraftsVideos, 600);
-})();
-
 
 /* === РАЗВОРОТ АРАН: МУЗЫКА И ВИДЕО В ЧЕРНОВИКЕ АНРИ === */
 (function(){
