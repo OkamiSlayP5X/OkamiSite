@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1360">
+  <title>P5X • Справочник Фантомных Воров (RU)</title>
+  <link rel="stylesheet" href="style.css?v=1007">
+  <link rel="stylesheet" href="calendar.css">
+<style id="p5x-team-fix">
+.team-members-row { align-items: stretch !important; }
+.team-member-chip {
+  min-height: 92px !important;
+  height: auto !important;
+  padding: 9px 11px !important;
+  align-items: center !important;
+}
+.tm-slot-badge {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  margin-top: 3px !important;
+  margin-bottom: 1px !important;
+  position: static !important;
+}
+</style>
+  <link rel="stylesheet" href="sketchbook-polish.css?v=3">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="aran-avatar-wrap" onclick="openAranProfile()">
+          <img src="img/aran_logo.png" alt="Aran" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="aran-fallback">ARAN</div>
+        </div>
+        <div>
+          <span class="studio-tag">ARAN STUDIO</span>
+          <h1>P5X • <span class="accent">АЛЬБОМ ФАНТОМНЫХ ВОРОВ</span></h1>
+          <div class="subtitle">Гайды, сборки, Арканы и тир-лист на русском</div>
+        </div>
+      </div>
+      <nav class="top-links">
+        <button class="btn-sketch" onclick="openAranProfile()">🏠 Главная</button>
+        <button class="btn-sketch" onclick="openTeamsModal()">👥 Команды по стихиям</button>
+        <button class="btn-sketch" onclick="openTierModal()">🏆 Тир-лист</button>
+        <button class="btn-sketch" onclick="openGachaModal()">
+          <img src="img/ticket_plat.png" alt="" style="width:16px;height:16px;vertical-align:-3px;margin-right:4px">Калькулятор Гачи
+        </button>
+      </nav>
+      
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="sketchbook-spread">
+      <aside class="page-sheet sidebar">
+        <div class="tape-strip"></div>
+        <div class="sidebar-header">
+          <span>Фильтры альбома</span>
+          <button id="resetBtn" class="btn-reset-mini">Сброс</button>
+        </div>
+        <div class="filter-block">
+          <input type="search" id="searchInput" placeholder="Поиск по имени или коду...">
+          
+        </div>
+        <details class="filter-block" open>
+          <summary class="filter-title">Стихия (Атрибут)</summary>
+          <div id="filter-element" class="filter-chips"></div>
+        </details>
+        <details class="filter-block" open>
+          <summary class="filter-title">Роль (Путь)</summary>
+          <div id="filter-role" class="filter-chips"></div>
+        </details>
+        <details class="filter-block" open>
+          <summary class="filter-title">Редкость / Версия</summary>
+          <div id="filter-type" class="filter-chips"></div>
+        </details>
+        <details class="filter-block" open>
+          <summary class="filter-title">Заметки на полях</summary>
+          <div id="filter-tags" class="filter-chips"></div>
+        </details>
+      </aside>
+      <div class="spiral-binder"></div>
+
+      <section class="page-sheet">
+        <div class="tape-strip"></div>
+        <div class="results-bar">
+          <span id="countLabel">Зарисовок в альбоме: 0</span>
+          <span class="hand-note">Нажми на карточку, чтобы открыть сборку ★</span>
+        </div>
+        <div id="cardsGrid" class="cards-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="modalBackdrop" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <button id="modalClose" class="modal-close">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <footer class="footer site-footer">
+    ARAN STUDIO • Фанатский справочник Persona 5: The Phantom X
+  </footer>
+
+  <script src="characters.js?v=1007"></script><script src="revelations_db.js?v=1007"></script><script src="gallery.js?v=1007"></script><script src="app.js?v=1007"></script><script src="calendar.js?v=1007"></script><script src="revelations-page.js?v=1007"></script><script src="aran-complete.js?v=1007"></script><script src="endgame_goals.js?v=1007"></script><script src="aran-extras.js?v=1007"></script><script src="aran-quotes.js?v=1007"></script><script src="rev_calc.js?v=1007"></script><script src="v720-cards.js?v=1007"></script></body>
+</html>
+
+
+

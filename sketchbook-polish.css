@@ -1,0 +1,239 @@
+/* === SKETCHBOOK FINAL DESIGN: ЦЕЛЬНАЯ ШАПКА, ЗАКЛАДКИ ЕЖЕДНЕВНИКА И ЧИСТЫЙ МАСКОТ === */
+
+#aranHeaderEventPin {
+  display: none !important;
+}
+
+header.topbar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 950 !important;
+  background:
+    radial-gradient(circle at 14% 50%, rgba(255, 224, 150, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 88% 50%, rgba(217, 43, 58, 0.14) 0%, transparent 45%),
+    linear-gradient(180deg, #221b18 0%, #171210 100%) !important;
+  border-bottom: 3px solid #231f20 !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), inset 0 -2px 0 rgba(255, 248, 236, 0.12) !important;
+  padding: 11px 0 !important;
+}
+
+header.topbar .container {
+  max-width: none !important;
+  padding: 0 26px 0 18px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+}
+
+header.topbar .brand {
+  background: #fdf8ee !important;
+  border: 2.5px solid #231f20 !important;
+  border-radius: 12px 16px 11px 15px !important;
+  box-shadow: 4px 4px 0 #d92b3a, 6px 6px 0 #231f20 !important;
+  padding: 6px 16px 6px 12px !important;
+  transform: rotate(-1deg) !important;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  flex-shrink: 0 !important;
+}
+
+header.topbar .brand:hover {
+  transform: rotate(0deg) translateY(-1px) !important;
+}
+
+nav.top-links {
+  margin: 0 !important;
+  width: auto !important;
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 9px !important;
+  padding: 2px 4px !important;
+}
+
+nav.top-links .btn-sketch,
+nav.top-links .btn-link {
+  position: relative !important;
+  background: #fffdf8 !important;
+  color: #231f20 !important;
+  border: 2.5px solid #231f20 !important;
+  border-top-width: 6px !important;
+  border-radius: 10px 13px 9px 12px !important;
+  padding: 7px 13px 6px !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  box-shadow: 3px 4px 0 #231f20 !important;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, background 0.16s ease !important;
+  white-space: nowrap !important;
+}
+
+nav.top-links .btn-sketch:nth-child(1) { border-top-color: #d92b3a !important; }
+nav.top-links .btn-sketch:nth-child(2) { border-top-color: #3d9cb3 !important; }
+nav.top-links .btn-sketch:nth-child(3) { border-top-color: #f0b429 !important; }
+nav.top-links .btn-sketch:nth-child(4) { border-top-color: #48bb78 !important; }
+nav.top-links .btn-sketch:nth-child(5) { border-top-color: #9f7aea !important; }
+nav.top-links .btn-sketch:nth-child(6) { border-top-color: #ed8936 !important; }
+nav.top-links .btn-sketch:nth-child(7) { border-top-color: #ed64a6 !important; }
+nav.top-links .btn-sketch:nth-child(8) { border-top-color: #38b2ac !important; }
+nav.top-links .btn-sketch:nth-child(9) { border-top-color: #e53e3e !important; }
+
+nav.top-links .btn-sketch:hover,
+nav.top-links .btn-link:hover {
+  background: #fff4d8 !important;
+  color: #231f20 !important;
+  transform: translateY(-3px) rotate(-1.3deg) !important;
+  box-shadow: 4px 7px 0 #d92b3a, 6px 9px 0 #231f20 !important;
+  z-index: 5 !important;
+}
+
+nav.top-links .btn-sketch:nth-child(even):hover {
+  transform: translateY(-3px) rotate(1.3deg) !important;
+}
+
+nav.top-links .btn-sketch.aran-nav-active,
+nav.top-links .btn-sketch.active {
+  background: #d92b3a !important;
+  color: #fffdf8 !important;
+  border-top-color: #ffe07d !important;
+  transform: translateY(-2px) rotate(-0.8deg) !important;
+  box-shadow: 4px 5px 0 #231f20 !important;
+  z-index: 6 !important;
+}
+
+header.topbar .container > :last-child:not(nav) {
+  background: #fff8e6 !important;
+  color: #231f20 !important;
+  border: 2.5px solid #231f20 !important;
+  border-radius: 11px 14px 10px 13px !important;
+  box-shadow: 3px 4px 0 #f0b429, 5px 6px 0 #231f20 !important;
+  padding: 7px 14px !important;
+  font-weight: 700 !important;
+  font-size: 14.5px !important;
+  transform: rotate(0.8deg) !important;
+  flex-shrink: 0 !important;
+}
+
+header.topbar .container > #headerPatchSticker {
+  order: 3 !important;
+  margin-left: auto !important;
+  max-width: 360px !important;
+  cursor: pointer !important;
+  text-align: center !important;
+}
+
+/* Адаптив для узких окон: вкладки не обрезаются справа */
+@media (max-width: 1480px) {
+  header.topbar .container {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+  }
+  nav.top-links {
+    order: 3 !important;
+    width: 100% !important;
+    justify-content: flex-start !important;
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+    padding-bottom: 4px !important;
+  }
+}
+
+/* Убираем чёрную вертикальную щель у маскота: дотягиваем портрет до переплёта блокнота (420px) без обрезки */
+body.aran-big-story #aranHeroMascot,
+#aranHeroMascot {
+  width: 426px !important;
+  left: 0 !important;
+  overflow: hidden !important;
+}
+
+body.aran-big-story #aranHeroMascot img,
+#aranHeroMascot img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  -webkit-mask-image: linear-gradient(to right, #000 94%, transparent 100%) !important;
+  mask-image: linear-gradient(to right, #000 94%, transparent 100%) !important;
+}
+
+/* Жёлтый маркер Аран на ключевых цифрах внутри карточек */
+.aran-num-red {
+  background: linear-gradient(180deg, transparent 58%, rgba(255, 224, 102, 0.55) 58%) !important;
+  padding: 0 3px !important;
+  border-radius: 3px !important;
+}
+/* Закрываем чёрный вертикальный зазор между маскотом (404px) и блокнотом */
+.sketchbook-spread,
+#teamsFullPage, #calendarFullPage, #draftsFullPage,
+#galleryFullPage, #revelationsFullPage, #gachaFullPage,
+#aranAtelierDesk, .site-footer {
+  margin-left: 394px !important;
+}
+
+#tierFullPage {
+  margin-left: 356px !important;
+}
+
+#contactsFullPage {
+  margin-left: 376px !important;
+}
+/* === P5X PARALLELOGRAM TABS + HALFTONE SKETCHBOOK + GLOBAL BANNER FIX === */
+
+/* 1. Скошенные P5X-параллелограммы для верхних вкладок в цветах скетчбука */
+nav.top-links .btn-sketch,
+nav.top-links .btn-link {
+  border-radius: 4px 12px 4px 12px !important;
+  transform: skewX(-14deg) !important;
+  padding: 7px 15px 6px !important;
+  border-width: 2.5px !important;
+  border-top-width: 5px !important;
+  box-shadow: 4px 4px 0 #231f20 !important;
+}
+
+/* Выпрямляем текст и иконки внутри скошенной плашки */
+nav.top-links .btn-sketch > *,
+nav.top-links .btn-link > * {
+  display: inline-block !important;
+  transform: skewX(14deg) !important;
+}
+
+nav.top-links .btn-sketch:hover,
+nav.top-links .btn-link:hover {
+  transform: skewX(-14deg) translateY(-3px) !important;
+  box-shadow: 5px 7px 0 #d92b3a, 7px 9px 0 #231f20 !important;
+}
+
+nav.top-links .btn-sketch.aran-nav-active,
+nav.top-links .btn-sketch.active {
+  background: #d92b3a !important;
+  color: #fffdf8 !important;
+  border-top-color: #ffe07d !important;
+  transform: skewX(-14deg) translateY(-2px) !important;
+  box-shadow: 5px 6px 0 #231f20 !important;
+}
+
+/* 2. Лёгкий комиксный halftone-растр на фоне разворота */
+.sketchbook-spread, #calendarFullPage {
+  background-image:
+    radial-gradient(rgba(217, 43, 58, 0.12) 1.2px, transparent 1.2px),
+    radial-gradient(#dfd5c3 1px, transparent 1px) !important;
+  background-size: 24px 24px, 16px 16px !important;
+  background-position: 0 0, 8px 8px !important;
+}
+
+/* 3. Возвращаем на место уехавший текст и аватарки в верхних плашках Global */
+#calendarFullPage .cal-live-now-card,
+#calendarFullPage .ch5-spotlight-banner {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  padding-left: 16px !important;
+  margin-left: 0 !important;
+  overflow: visible !important;
+}
+#calendarFullPage .cal-live-now-card > div,
+#calendarFullPage .ch5-spotlight-banner > div {
+  margin-left: 0 !important;
+  transform: none !important;
+}

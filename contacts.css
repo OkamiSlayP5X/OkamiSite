@@ -1,0 +1,102 @@
+/* === Чистый стиль страницы Контактов в духе альбома Аран === */
+body:has(#contactsFullPage[style*="block"]) .p5x-corner-logo,
+body:has(#contactsFullPage[style*="block"]) #aranTopLogo {
+  display: block !important;
+  left: 26px !important;
+  right: auto !important;
+  top: 66px !important;
+  width: 320px !important;
+}
+
+body:has(#contactsFullPage[style*="block"]) main.container {
+  margin-left: 445px !important;
+  margin-right: 28px !important;
+  max-width: calc(100vw - 475px) !important;
+}
+
+#contactsFullPage {
+  width: 100% !important;
+  margin: 22px 0 36px 0 !important;
+  background-color: #fbf5e8;
+  background-image: radial-gradient(rgba(35, 31, 32, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+  border: 3px solid #231f20;
+  border-radius: 16px;
+  padding: 26px 28px 30px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+  position: relative;
+  box-sizing: border-box;
+}
+
+.aran-contacts-grid-new {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+@media (max-width: 1200px) {
+  .aran-contacts-grid-new {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.aran-c-card {
+  background: #fffdf8;
+  border: 2.5px solid #231f20;
+  border-radius: 12px;
+  padding: 18px 18px 16px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 175px;
+  transition: transform 0.15s ease;
+}
+
+.aran-c-card:hover {
+  transform: translateY(-2px);
+}
+
+.aran-c-btn {
+  display: inline-block;
+  color: #fff;
+  text-decoration: none;
+  border: 2px solid #231f20;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 #231f20;
+  text-align: center;
+}
+
+.aran-c-btn:hover {
+  filter: brightness(1.08);
+}
+
+.aran-c-card-row {
+  margin-top: 20px;
+  background: #fffdf8;
+  border: 2.5px dashed #231f20;
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.aran-c-note {
+  margin-top: 18px;
+  background: #f5ebd6;
+  border: 2px solid #231f20;
+  border-left: 6px solid #d92b3a;
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 15px;
+  color: #231f20;
+  line-height: 1.45;
+}

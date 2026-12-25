@@ -1,0 +1,113 @@
+#calendarFullPage {
+  width: auto !important;
+  margin: 18px 34px 28px 392px !important;
+  padding: 22px 26px 28px !important;
+  background-color: #fbf5e8 !important;
+  background-image: radial-gradient(#dfd5c3 1px, transparent 1px) !important;
+  background-size: 16px 16px !important;
+  border: 3px solid #231f20 !important;
+  border-radius: 18px !important;
+  box-shadow: 6px 6px 0 #efe5d1, 8px 8px 0 #231f20, 0 16px 34px rgba(0,0,0,0.55) !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+}
+/* 1. Убираем перекрывающий бейдж справа вверху */
+#aranRightPatchBadge { display: none !important; }
+
+/* 2. Яркие сочные полоски баннеров в ячейках Календаря */
+#calendarFullPage .cal-ev-bar {
+  background: linear-gradient(90deg, #ffe3e7 0%, #fff0f2 100%) !important;
+  border: 1.5px solid #e06c78 !important;
+  color: #3a181c !important;
+}
+#calendarFullPage .cal-ev-bar.rerun {
+  background: linear-gradient(90deg, #dff3fa 0%, #eef9fd 100%) !important;
+  border: 1.5px solid #4ca3c4 !important;
+  color: #133f52 !important;
+}
+#calendarFullPage .cal-ev-bar.end {
+  background: linear-gradient(90deg, #ffd1d8 0%, #ffe6ea 100%) !important;
+  border: 1.5px solid #d92b3a !important;
+  color: #9e1421 !important;
+}
+#calendarFullPage .cal-cell.today {
+  background: linear-gradient(180deg, #fff5f6 0%, #fffdf8 100%) !important;
+  border: 2.5px solid #d92b3a !important;
+  box-shadow: 4px 4px 0 #d92b3a !important;
+}
+/* === КАЛЕНДАРЬ PRO: УБИРАЕМ ЛИШНИЙ БЕЙДЖ СПРАВА + СОЧНЫЙ СКЕТЧ-ДИЗАЙН === */
+
+/* 1. Убираем висящий бейдж справа вверху по всем возможным ID и классам */
+#aranRightPatchBadge, #aranHeaderEventPin, .patch-badge, .news-badge, .topbar .badge {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* 2. Шапка дней недели (Пн-Вс) с выходными в фирменном красном цвете */
+#calendarFullPage .cal-dow {
+  background: linear-gradient(180deg, #2b2420 0%, #1c1715 100%) !important;
+  color: #fff8eb !important;
+  border: 2px solid #231f20 !important;
+  box-shadow: 2px 3px 0 rgba(35, 31, 32, 0.25) !important;
+  font-size: 14px !important;
+  letter-spacing: 0.5px !important;
+}
+#calendarFullPage .cal-dow:nth-child(6),
+#calendarFullPage .cal-dow:nth-child(7) {
+  background: linear-gradient(180deg, #d92b3a 0%, #b31e2b 100%) !important;
+  color: #fffdf8 !important;
+}
+
+/* 3. Ячейки календаря: бумага с фактурой, живые тени и подсветка сегодняшнего дня */
+#calendarFullPage .cal-cell {
+  background: #fffefb !important;
+  border: 2px solid #362e2a !important;
+  border-radius: 11px !important;
+  box-shadow: 3px 4px 0 rgba(35, 31, 32, 0.14) !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+#calendarFullPage .cal-cell:not(.empty):hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 4px 6px 0 rgba(217, 43, 58, 0.28) !important;
+  z-index: 3 !important;
+}
+#calendarFullPage .cal-cell.today {
+  background: linear-gradient(160deg, #fff9e6 0%, #ffe8ec 100%) !important;
+  border: 3px solid #d92b3a !important;
+  box-shadow: 4px 5px 0 #d92b3a !important;
+}
+
+/* 4. Карточки старта баннера внутри ячеек: яркие скетч-плашки */
+#calendarFullPage .cal-ev-start {
+  background: linear-gradient(135deg, #fff0f2 0%, #ffe0e5 100%) !important;
+  border: 2px solid #d92b3a !important;
+  border-radius: 9px !important;
+  box-shadow: 2px 3px 0 rgba(217, 43, 58, 0.25) !important;
+  padding: 5px !important;
+}
+#calendarFullPage .cal-ev-start.is-rerun {
+  background: linear-gradient(135deg, #eef9fd 0%, #d8f0f9 100%) !important;
+  border: 2px solid #2b7a9b !important;
+  box-shadow: 2px 3px 0 rgba(43, 122, 155, 0.25) !important;
+}
+
+/* 5. Нижние карточки активных баннеров */
+#calendarFullPage .cal-summary-card {
+  background: linear-gradient(145deg, #fffefb 0%, #fff6ea 100%) !important;
+  border: 2.5px solid #231f20 !important;
+  border-radius: 13px !important;
+  box-shadow: 4px 5px 0 #d92b3a !important;
+  transition: transform 0.16s ease !important;
+}
+#calendarFullPage .cal-summary-card:hover {
+  transform: translateY(-2px) !important;
+}
+#calendarFullPage .cal-summary-card.is-rerun {
+  box-shadow: 4px 5px 0 #2b7a9b !important;
+}
+/* Убираем устаревший дубль-баннер Главы 5 на Global и выравниваем карточку "ИДЁТ ПРЯМО СЕЙЧАС" */
+.ch5-spotlight-banner { display: none !important; }
+#calendarFullPage .cal-live-now-card { justify-content: space-between !important; text-align: left !important; }
+#calendarFullPage .cal-live-now-card > div { text-align: left !important; }
