@@ -1839,9 +1839,9 @@ window.openAranPhotoZoom = function(src, cap) {
       '</div>' +
       '<div style="font-size:14px;font-weight:800;color:#b8202e;margin-bottom:8px">📌 Вклеенные видео-кадры выпуска (нажми на любой кадр, чтобы открыть ролик):</div>' +
       '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px">' +
-        thumbCard("img/gallery/hd_020.jpg", "ХИТ 2026: Конвейер коллабов (J-Rock AMV)", "Usb11Kpf8Ks") +
-        thumbCard("img/gallery/hd_021.png", "Честный трейлер Элизабет (Бархатный лифт)", "bAX-mJNfjuc") +
-        thumbCard("img/gallery/hd_228.png", "Элизабет в P5X — Обзор, тесты и А1", "3p_gDcm_7bE") +
+        thumbCard("img/yt_thumbs/Usb11Kpf8Ks.jpg", "ХИТ 2026: Конвейер коллабов (J-Rock AMV)", "Usb11Kpf8Ks") +
+        thumbCard("img/yt_thumbs/bAX-mJNfjuc.jpg", "Честный трейлер Элизабет (Бархатный лифт)", "bAX-mJNfjuc") +
+        thumbCard("img/yt_thumbs/3p_gDcm_7bE.jpg", "Элизабет в P5X — Обзор, тесты и А1", "3p_gDcm_7bE") +
       '</div>' +
       '<div style="background:#fff9db;border:1.5px dashed #c99a2e;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:800;color:#4a3b18">✎ Заметка Аран на полях: «Я уже вклеила все три ролика в скетчбук — обязательно загляни в клип про рыбака Сепию и проверь билд Элизабет в альбоме! ♥»</div>';
 
