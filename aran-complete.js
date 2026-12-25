@@ -1781,6 +1781,7 @@ window.openAranPhotoZoom = function(src, cap) {
 
 
 
+
 /* === РАЗВОРОТ АРАН: ЗАПИСЬ №16 (МУЗЫКА И ВИДЕО) === */
 (function(){
   function mountAranVideoSpread(){
@@ -1789,60 +1790,60 @@ window.openAranPhotoZoom = function(src, cap) {
 
     var rings = "";
     for (var i = 0; i < 11; i++) {
-      rings += '<span style="width:12px;height:20px;background:linear-gradient(180deg,#524b47 0%,#d6cfc7 45%,#3a3431 100%);border:1.5px solid #231f20;border-radius:6px;display:inline-block;margin-top:-12px;box-shadow:0 2px 0 rgba(0,0,0,.25)"></span>';
+      rings += '<span style="width:14px;height:22px;background:linear-gradient(180deg,#524b47 0%,#d6cfc7 45%,#3a3431 100%);border:2px solid #231f20;border-radius:7px;display:inline-block;margin-top:-13px;box-shadow:0 2px 0 rgba(0,0,0,.25)"></span>';
     }
 
     function noteCol(bg, borderCol, titleCol, title, text, vid, btnText){
       var url = "https:\x2f\x2fyoutu.be\x2f" + vid;
-      return '<div style="background:' + bg + ';border:1.5px solid ' + borderCol + ';border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px">' +
+      return '<div style="background:' + bg + ';border:2px solid ' + borderCol + ';border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px">' +
         '<div>' +
-          '<div style="font-weight:900;font-size:13.5px;color:' + titleCol + ';margin-bottom:5px">' + title + '</div>' +
-          '<div style="font-size:12.5px;color:#3d3530;line-height:1.4">' + text + '</div>' +
+          '<div style="font-weight:900;font-size:15.5px;color:' + titleCol + ';margin-bottom:6px;line-height:1.3">' + title + '</div>' +
+          '<div style="font-size:14.5px;color:#2e2723;line-height:1.45">' + text + '</div>' +
         '</div>' +
-        '<a href="' + url + '" target="_blank" rel="noopener" style="align-self:flex-start;text-decoration:none;background:#fffdf8;color:#231f20;border:1.5px solid #231f20;border-radius:7px;padding:4px 10px;font-size:12px;font-weight:800;box-shadow:2px 2px 0 ' + titleCol + '">▶ ' + btnText + '</a>' +
+        '<a href="' + url + '" target="_blank" rel="noopener" style="align-self:flex-start;text-decoration:none;background:#fffdf8;color:#231f20;border:2px solid #231f20;border-radius:8px;padding:5px 12px;font-size:13.5px;font-weight:900;box-shadow:2px 3px 0 ' + titleCol + '">▶ ' + btnText + '</a>' +
       '</div>';
     }
 
     function thumbCard(img, caption, vid){
       var url = "https:\x2f\x2fyoutu.be\x2f" + vid;
-      return '<a href="' + url + '" target="_blank" rel="noopener" style="text-decoration:none;color:#231f20;background:#fffdf8;border:1.5px solid #231f20;border-radius:9px;padding:5px;display:flex;flex-direction:column;gap:5px;box-shadow:2px 3px 0 rgba(35,31,32,.18);transition:transform .15s ease" onmouseover="this.style.transform=\'translateY(-2px)\'" onmouseout="this.style.transform=\'none\'">' +
-        '<div style="position:relative;height:94px;border-radius:6px;overflow:hidden;border:1px solid #cfc4b2;background:#1f1b19">' +
-          '<img src="' + img + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">' +
-          '<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.22)">' +
-            '<span style="width:30px;height:30px;border-radius:50%;background:#d92b3a;color:#fff;border:2px solid #fffdf8;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;box-shadow:0 2px 6px rgba(0,0,0,.5)">▶</span>' +
+      return '<a href="' + url + '" target="_blank" rel="noopener" style="text-decoration:none;color:#231f20;background:#fffdf8;border:2px solid #231f20;border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:6px;box-shadow:2px 3px 0 rgba(35,31,32,.2);transition:transform .15s ease" onmouseover="this.style.transform=\'translateY(-2px)\'" onmouseout="this.style.transform=\'none\'">' +
+        '<div style="position:relative;height:125px;border-radius:7px;overflow:hidden;border:1.5px solid #cfc4b2;background:#f4ead8">' +
+          '<img src="' + img + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block">' +
+          '<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.18)">' +
+            '<span style="width:36px;height:36px;border-radius:50%;background:#d92b3a;color:#fff;border:2px solid #fffdf8;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;box-shadow:0 2px 8px rgba(0,0,0,.55)">▶</span>' +
           '</span>' +
         '</div>' +
-        '<div style="font-size:11.5px;font-weight:800;text-align:center;line-height:1.25;color:#231f20">' + caption + '</div>' +
+        '<div style="font-size:13px;font-weight:800;text-align:center;line-height:1.3;color:#231f20">' + caption + '</div>' +
       '</a>';
     }
 
     var box = document.createElement("div");
     box.id = "aranVideoSpread";
-    box.style.cssText = "grid-column:1 / -1;background:#fffdf8;border:2.5px solid #231f20;border-radius:14px;padding:0 18px 16px;margin:10px 0 18px 0;box-shadow:4px 5px 0 rgba(35,31,32,.22);position:relative";
+    box.style.cssText = "grid-column:1 / -1;background:#fffdf8;border:2.5px solid #d92b3a;border-radius:16px;padding:0 20px 18px;margin:12px 0 20px 0;box-shadow:4px 5px 0 rgba(35,31,32,.22);position:relative";
 
     box.innerHTML =
-      '<div style="display:flex;justify-content:space-around;padding:0 24px;margin-bottom:8px">' + rings + '</div>' +
+      '<div style="display:flex;justify-content:space-around;padding:0 24px;margin-bottom:10px">' + rings + '</div>' +
       '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">' +
         '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
-          '<span style="background:#d92b3a;color:#fff;font-size:10.5px;font-weight:900;padding:2px 8px;border-radius:5px">✎ ЗАПИСЬ В АЛЬБОМЕ №16 • МУЗЫКА И ОБЗОРЫ</span>' +
-          '<span style="font-size:12px;color:#7a6e65;font-weight:700">Аран Хирано (Анри) • 25 декабря 2026</span>' +
+          '<span style="background:#d92b3a;color:#fff;font-size:11.5px;font-weight:900;padding:3px 9px;border-radius:5px">✎ ЗАПИСЬ В АЛЬБОМЕ №16 • МУЗЫКА И ОБЗОРЫ</span>' +
+          '<span style="font-size:13.5px;color:#7a6e65;font-weight:700">Аран Хирано (Анри) • 25 декабря 2026</span>' +
         '</div>' +
-        '<span style="background:#fff4d2;border:1.5px solid #231f20;border-radius:6px;padding:2px 8px;font-size:11px;font-weight:800">🎬 Выпуски OkamiSlay</span>' +
+        '<span style="background:#fff4d2;border:1.5px solid #231f20;border-radius:7px;padding:3px 10px;font-size:12.5px;font-weight:800">🎬 Выпуски OkamiSlay</span>' +
       '</div>' +
-      '<h3 style="font-size:21px;color:#231f20;margin:2px 0 4px;line-height:1.25">Новогодний J-Rock хит про 2026 год и наши выпуски про Элизабет!</h3>' +
-      '<p style="font-size:13px;color:#4a413b;margin:0 0 12px;line-height:1.4">Привет, Лидер! Я вклеила в наш альбом три свежих видеовыпуска: наш дерзкий рок-клип про конвейер коллабов 2026 года и два ролика про Элизабет из Бархатной комнаты — нажимай на любой кадр, чтобы открыть!</p>' +
-      '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px">' +
-        noteCol("#fff6f7", "#f0b6be", "#b8202e", "✦ ХИТ 2026: Конвейер коллабов в P5X", "• Дерзкий J-Rock клип про итоги 2026 года.<br>• Юкими пьёт чай в подвале, рыбак Сепия ждёт свой 5★ апгрейд, а кругом сплошные танцующие очки!", "Usb11Kpf8Ks", "Смотреть клип на YouTube") +
+      '<h3 style="font-size:24px;color:#231f20;margin:2px 0 6px;line-height:1.25">Новогодний J-Rock хит про 2026 год и наши выпуски про Элизабет!</h3>' +
+      '<p style="font-size:15px;color:#3d3530;margin:0 0 14px;line-height:1.45">Привет, Лидер! Я вклеила в наш альбом три свежих видеовыпуска: наш дерзкий рок-клип про конвейер коллабов 2026 года и два ролика про Элизабет из Бархатной комнаты — нажимай на любой кадр, чтобы открыть!</p>' +
+      '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px">' +
+        noteCol("#fff6f7", "#f0b6be", "#b8202e", "✦ ХИТ 2026: Конвейер коллабов в P5X", "• Дерзкий J-Rock клип про итоги 2026 года.<br>• Юкими пьёт чай в подвале, рыбак Сепия ждёт свой 5★ апгрейд, а кругом сплошные танцующие очки!", "Usb11Kpf8Ks", "Смотреть клип") +
         noteCol("#f2f9fc", "#b5dce8", "#1f6b85", "✦ Честный трейлер Элизабет (P3R)", "• Музыкальный трейлер про хозяйку Бархатного лифта.<br>• Колода из 6 карт Персон, рандом на нулевом Сознании и атмосфера Velvet Room.", "bAX-mJNfjuc", "Смотреть трейлер") +
         noteCol("#fffaf0", "#ebd29b", "#9c6814", "✦ Элизабет — Стоит ли крутить без А1?", "• Полный 40-минутный разбор, тесты в бою и сравнение А0 против А1.<br>• Разбираем, как работает её пассивка вне отряда и кому она нужна.", "3p_gDcm_7bE", "Смотреть разбор") +
       '</div>' +
-      '<div style="font-size:12px;font-weight:800;color:#b8202e;margin-bottom:7px">📌 Вклеенные видео-кадры выпуска (нажми на любой кадр, чтобы открыть ролик):</div>' +
-      '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px">' +
-        thumbCard("img/gallery/hd_001.jpg", "ХИТ 2026: Конвейер коллабов (J-Rock AMV)", "Usb11Kpf8Ks") +
-        thumbCard("img/gallery/hd_002.jpg", "Честный трейлер Элизабет (Бархатный лифт)", "bAX-mJNfjuc") +
-        thumbCard("img/gallery/hd_003.jpg", "Элизабет в P5X — Обзор, тесты и А1", "3p_gDcm_7bE") +
+      '<div style="font-size:14px;font-weight:800;color:#b8202e;margin-bottom:8px">📌 Вклеенные видео-кадры выпуска (нажми на любой кадр, чтобы открыть ролик):</div>' +
+      '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px">' +
+        thumbCard("img/gallery/hd_020.jpg", "ХИТ 2026: Конвейер коллабов (J-Rock AMV)", "Usb11Kpf8Ks") +
+        thumbCard("img/gallery/hd_021.png", "Честный трейлер Элизабет (Бархатный лифт)", "bAX-mJNfjuc") +
+        thumbCard("img/gallery/hd_228.png", "Элизабет в P5X — Обзор, тесты и А1", "3p_gDcm_7bE") +
       '</div>' +
-      '<div style="background:#fff9db;border:1.5px dashed #c99a2e;border-radius:9px;padding:8px 12px;font-size:12.5px;font-weight:800;color:#4a3b18">✎ Заметка Аран на полях: «Я уже вклеила все три ролика в скетчбук — обязательно загляни в клип про рыбака Сепию и проверь билд Элизабет в альбоме! ♥»</div>';
+      '<div style="background:#fff9db;border:1.5px dashed #c99a2e;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:800;color:#4a3b18">✎ Заметка Аран на полях: «Я уже вклеила все три ролика в скетчбук — обязательно загляни в клип про рыбака Сепию и проверь билд Элизабет в альбоме! ♥»</div>';
 
     var target = page.querySelector(".drafts-grid, [style*='grid-template-columns']");
     if (target && target.parentNode) target.parentNode.insertBefore(box, target);
