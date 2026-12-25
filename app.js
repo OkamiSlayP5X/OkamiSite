@@ -20,7 +20,7 @@ function getGameSeriesLogoHtml(c) {
     src = "img/etc/p5.png";
   }
 
-  return '<div class="game-series-logo-wrap' + (dark ? ' dark-bg' : '') + '"><img src="' + src + '" alt="Series Logo"></div>';
+  return '<div class="game-series-logo-wrap' + (dark ? ' dark-bg' : '') + '"><img loading="lazy" decoding="async" src="' + src + '" alt="Series Logo"></div>';
 }
 
 function tg(n, a, b) {
@@ -403,7 +403,7 @@ function renderTeamMembersHtml(ms) {
       const elIco = (f.element && f.element !== "Нет") ? iconTag(ELEMENT_ICONS[f.element], 12) : "";
       const slot = getSlotRoleTag(f, idx);
       const isHave = owned.has(f.id);
-      const badge = '<span class="tm-slot-badge ' + slot.cls + '"><img src="' + encodeURI(slot.ico) + '" onerror="this.remove()">' + slot.label + '</span>';
+      const badge = '<span class="tm-slot-badge ' + slot.cls + '"><img loading="lazy" decoding="async" src="' + encodeURI(slot.ico) + '" onerror="this.remove()">' + slot.label + '</span>';
       const info = tg("div", 'class="tm-name"', f.name) + tg("div", 'class="tm-role"', elIco + f.role) + badge;
       const q = 'class="team-member-chip" style="' + (isHave ? 'border-color:#1e8449;' : '') + '" onclick="openGuideById(\'' + f.id + '\')"';
       return tg("div", q, ava + tg("div", "", info));
@@ -659,7 +659,7 @@ function openGuide(c, tab, ref) {
       '<span class="core100-spark" style="bottom:5px;right:6px">★</span>' +
       iconTag("img/core.png", 54)
     );
-    const luckySticker = '<img src="' + encodeURI("img/stickers/Chat Stickers/s (132).png") + '" style="width:58px;height:58px;object-fit:contain;transform:rotate(4deg);flex-shrink:0" onerror="this.remove()">';
+    const luckySticker = '<img loading="lazy" decoding="async" src="' + encodeURI("img/stickers/Chat Stickers/s (132).png") + '" style="width:58px;height:58px;object-fit:contain;transform:rotate(4deg);flex-shrink:0" onerror="this.remove()">';
     const heroCard = tg("div", 'class="core100-hero-card"',
       gemBox +
       tg("div", 'style="flex:1;min-width:220px"',
@@ -694,7 +694,7 @@ function openGuide(c, tab, ref) {
 
     const aranNoteHtml = (c.id === "kasumi-yoshizawa" || String(c.name || "").includes("Касуми"))
       ? '<div style="margin-top:14px;background:#fffdf8;border:2px dashed #d92b3a;border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start">' +
-          '<img src="' + encodeURI("img/emo/emo (9).png") + '" style="width:54px;height:54px;object-fit:contain;flex-shrink:0" onerror="this.remove()">' +
+          '<img loading="lazy" decoding="async" src="' + encodeURI("img/emo/emo (9).png") + '" style="width:54px;height:54px;object-fit:contain;flex-shrink:0" onerror="this.remove()">' +
           '<div style="font-size:13.5px;line-height:1.45;color:#231f20">' +
             '<div style="font-weight:900;color:#d92b3a;margin-bottom:4px">✎ Заметка Аран на полях: как работают А-шки (A0–A6) и кого ставить под Аран (Люмину)?</div>' +
             '<div>• <b>Сила пробуждений (A0 → A6):</b> формула <i>«Уровень Сознания × X%»</i> напрямую умножается на твои копии Касуми. На <b>A0</b> она уже даёт <b>+70% урона Света и +70% КУ</b> себе и партнёру, на <b>A1–A2</b> заливает <b>+40–50% Атаки</b> отряду и <b>+18–24% общего урона</b> партнёру Света, а на <b>A6</b> разгоняется до безумных <b>+90% Атаки отряду</b> и <b>+48% общего урона</b> партнёру Света!</div>' +
@@ -718,7 +718,7 @@ function openGuide(c, tab, ref) {
       tg("div", 'class="ritual-list"', tList));
   }
 
-  const headImg = '<img src="' + encodeURI("img/character-cards/" + characterImageKey(c) + ".webp") + '" style="width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:10px">';
+  const headImg = '<img loading="lazy" decoding="async" src="' + encodeURI("img/character-cards/" + characterImageKey(c) + ".webp") + '" style="width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:10px">';
 
   const starIco = iconTag("img/character-detail/star" + c.rarity + ".png", 13);
   const elPill = (c.element && c.element !== "Нет")
@@ -920,7 +920,7 @@ function openTeamsModal(sel) {
     const isOn = owned.has(c.id);
     const src = "img/character-cards/" + characterImageKey(c) + ".webp";
     return '<button type="button" class="tm-r-chip' + (isOn ? ' owned' : '') + '" onclick="toggleRosterHero(\'' + c.id + '\',\'' + act + '\')">' +
-      '<img src="' + src + '" onerror="this.remove()"><span>' + (window.aranFormatTeamHeroName ? window.aranFormatTeamHeroName(c) : c.name) + (isOn ? ' ✓' : '') + '</span></button>';
+      '<img loading="lazy" decoding="async" src="' + src + '" onerror="this.remove()"><span>' + (window.aranFormatTeamHeroName ? window.aranFormatTeamHeroName(c) : c.name) + (isOn ? ' ✓' : '') + '</span></button>';
   }).join("");
 
   const rosterBox =
@@ -970,9 +970,9 @@ function openTeamsModal(sel) {
     if (!c1 || !c2) return "";
     return '<div class="tm-sub-pair">' +
       '<div class="tm-sub-row">' +
-        '<div class="tm-sub-unit" onclick="openGuideById(\'' + c1.id + '\')"><img src="img/character-cards/' + characterImageKey(c1) + '.webp"><span>' + (window.aranFormatTeamHeroName ? window.aranFormatTeamHeroName(c1) : c1.name) + '</span></div>' +
+        '<div class="tm-sub-unit" onclick="openGuideById(\'' + c1.id + '\')"><img loading="lazy" decoding="async" src="img/character-cards/' + characterImageKey(c1) + '.webp"><span>' + (window.aranFormatTeamHeroName ? window.aranFormatTeamHeroName(c1) : c1.name) + '</span></div>' +
         '<span style="font-weight:900;color:#d92b3a;font-size:18px">➔</span>' +
-        '<div class="tm-sub-unit" onclick="openGuideById(\'' + c2.id + '\')"><img src="img/character-cards/' + characterImageKey(c2) + '.webp"><span>' + (window.aranFormatTeamHeroName ? window.aranFormatTeamHeroName(c2) : c2.name) + '</span></div>' +
+        '<div class="tm-sub-unit" onclick="openGuideById(\'' + c2.id + '\')"><img loading="lazy" decoding="async" src="img/character-cards/' + characterImageKey(c2) + '.webp"><span>' + (window.aranFormatTeamHeroName ? window.aranFormatTeamHeroName(c2) : c2.name) + '</span></div>' +
       '</div>' +
       '<div style="font-size:12px;color:#5c524c;line-height:1.3">✎ ' + pair[2] + '</div>' +
     '</div>';
@@ -1132,7 +1132,7 @@ function openTierModal() {
 
   var rolesList = ["Все", "Аое", "Соло", "Баффер", "Дебаффер", "Хилл", "Защита", "Навигатор", "Автономия"];
   var rolesHtml = rolesList.map(function(r) {
-    var ico = ROLE_PER_ICON[r] ? '<img src="' + encodeURI(ROLE_PER_ICON[r]) + '" style="width:15px;height:15px;vertical-align:-3px;margin-right:4px">' : '';
+    var ico = ROLE_PER_ICON[r] ? '<img loading="lazy" decoding="async" src="' + encodeURI(ROLE_PER_ICON[r]) + '" style="width:15px;height:15px;vertical-align:-3px;margin-right:4px">' : '';
     return '<button type="button" class="tab-btn ' + (roleFlt === r ? 'active' : '') + '" onclick="window.tierRoleFilter=\'' + r + '\';openTierModal()">' + ico + r + '</button>';
   }).join("");
 
@@ -1162,9 +1162,9 @@ function openTierModal() {
           }).join("") + '</div>'
         : '';
       return '<div class="sk-tcard tier-card' + (t.key === "SS" ? " is-ss" : "") + '" ' + act + ' title="' + c.name + (fTag ? " (" + fTag + ")" : "") + ' • ' + c.role + '">' +
-        '<img class="sk-tcard-img" src="' + src + '" onerror="this.style.display=\'none\'">' +
-        (elSrc ? '<img class="sk-tcard-el" src="' + elSrc + '" onerror="this.remove()">' : '') +
-        (roleSrc ? '<img class="sk-tcard-role" src="' + encodeURI(roleSrc) + '" onerror="this.remove()">' : '') +
+        '<img loading="lazy" decoding="async" class="sk-tcard-img" src="' + src + '" onerror="this.style.display=\'none\'">' +
+        (elSrc ? '<img loading="lazy" decoding="async" class="sk-tcard-el" src="' + elSrc + '" onerror="this.remove()">' : '') +
+        (roleSrc ? '<img loading="lazy" decoding="async" class="sk-tcard-role" src="' + encodeURI(roleSrc) + '" onerror="this.remove()">' : '') +
         
         '<div class="sk-tcard-name">' + c.name + '</div>' + bBar + '</div>';
     }).join("");
@@ -1272,9 +1272,9 @@ function openGachaModal() {
   gp.style.display = "block";
 
   var s = gachaState;
-  var icoJewel = '<img src="img/meta_jewel.png" style="width:15px;height:15px;vertical-align:-3px">';
-  var icoTicket = '<img src="img/ticket_plat.png" style="width:15px;height:15px;vertical-align:-3px">';
-  var icoCoin = '<img src="img/milicoin.png" style="width:15px;height:15px;vertical-align:-3px">';
+  var icoJewel = '<img loading="lazy" decoding="async" src="img/meta_jewel.png" style="width:15px;height:15px;vertical-align:-3px">';
+  var icoTicket = '<img loading="lazy" decoding="async" src="img/ticket_plat.png" style="width:15px;height:15px;vertical-align:-3px">';
+  var icoCoin = '<img loading="lazy" decoding="async" src="img/milicoin.png" style="width:15px;height:15px;vertical-align:-3px">';
 
   var days = Math.max(0, Number(s.daysLeft) || 0);
   var patchesCount = Math.max(0, Math.round(days / 21));
@@ -1346,7 +1346,7 @@ function openGachaModal() {
     var defDur = s.tlServer === "glb" ? 14 : 21;
     return '<div class="ag-tl-card' + (isSel ? ' selected' : '') + '" onclick="selectGachaBannerTarget(\'' + escTitle + '\',\'' + e[1] + '\',' + (e[5] || defDur) + ',' + (idx + 1) + ')">' +
       '<div class="ag-tl-dtag">' + dBadge + '</div>' +
-      '<img class="ag-tl-ava" src="' + imgSrc + '" onerror="this.src=\'img/aran_logo.png\'">' +
+      '<img loading="lazy" decoding="async" class="ag-tl-ava" src="' + imgSrc + '" onerror="this.src=\'img/aran_logo.png\'">' +
       '<div class="ag-tl-name">' + e[3] + '</div>' +
       '<div class="ag-tl-reward">+6 000 ' + icoJewel + ' за патч</div>' +
     '</div>';
@@ -1366,7 +1366,7 @@ function openGachaModal() {
       '</div>' +
     '</div>' +
     '<div class="ag-care-hero">' +
-      '<img src="' + aranImg + '" class="ag-care-sticker">' +
+      '<img loading="lazy" decoding="async" src="' + aranImg + '" class="ag-care-sticker">' +
       '<div style="flex:1;min-width:240px">' +
         '<div style="font-size:12.5px;font-weight:900;color:#d92b3a;margin-bottom:3px">✎ ЗАМЕТКА ОТ АРАН И ЛУФЕЛЯ • ЦЕЛЬ: ' + s.targetTitle.toUpperCase() + '</div>' +
         '<div style="font-size:14.5px;color:#231f20;line-height:1.4">' + aranMsg + '</div>' +
