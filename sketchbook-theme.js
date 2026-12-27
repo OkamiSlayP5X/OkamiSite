@@ -190,8 +190,8 @@ function setupMainSketchbookLayout() {
       box.className = "aran-filter-doodle";
       box.style.cssText = "display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;";
       box.innerHTML =
-        '<img src="doodles/d (7).png" class="doodle-sketch" style="width:74px" onerror="this.remove()">' +
-        '<img src="doodles/n (10).jfif" class="doodle-sketch" style="width:64px" onerror="this.remove()">';
+        '<img src="doodles/c (7).png" class="doodle-sketch" style="width:74px" onerror="this.remove()">' +
+        '<img src="doodles/c (10).png" class="doodle-sketch" style="width:64px" onerror="this.remove()">';
       filters.appendChild(box);
     }
   }
@@ -205,7 +205,7 @@ function setupMainSketchbookLayout() {
       "margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;";
     note.innerHTML =
       '<div style="display:flex;align-items:center;gap:12px">' +
-        '<img src="doodles/n (4).jfif" class="doodle-sketch" style="width:60px;flex-shrink:0" onerror="this.remove()">' +
+        '<img src="doodles/c (4).png" class="doodle-sketch" style="width:60px;flex-shrink:0" onerror="this.remove()">' +
         '<div style="font-size:15px;color:#2c2522;line-height:1.3">' +
           '<b style="color:#d92b3a">✎ Личный альбом Аран Хирано:</b> ' +
           '«Я долго прятала эти рисунки в парке от дождя... но теперь у меня есть друзья. ' +
@@ -213,9 +213,9 @@ function setupMainSketchbookLayout() {
         '</div>' +
       '</div>' +
       '<div style="display:flex;align-items:center;gap:8px;flex-shrink:0">' +
-        '<img src="doodles/n (7).jfif" class="doodle-sketch" style="width:46px" onerror="this.remove()">' +
-        '<img src="doodles/n (9).jfif" class="doodle-sketch" style="width:46px" onerror="this.remove()">' +
-        '<img src="doodles/n (3).jfif" class="doodle-sketch" style="width:60px" onerror="this.remove()">' +
+        '<img src="doodles/c (7).png" class="doodle-sketch" style="width:46px" onerror="this.remove()">' +
+        '<img src="doodles/c (9).png" class="doodle-sketch" style="width:46px" onerror="this.remove()">' +
+        '<img src="doodles/c (3).png" class="doodle-sketch" style="width:60px" onerror="this.remove()">' +
       '</div>';
 
     const firstCard = catalog.querySelector(".char-card");
@@ -227,7 +227,7 @@ function setupMainSketchbookLayout() {
   }
 }
 function stampMiniDoodlesOnCards() {
-  const miniList = ["doodles/d (3).png", "doodles/n (9).jfif", "doodles/n (8).jfif", "doodles/n (7).jfif"];
+  const miniList = ["doodles/c (3).png", "doodles/c (9).png", "doodles/c (8).png", "doodles/c (7).png"];
   document.querySelectorAll(".char-card").forEach(function(card, idx) {
     if (idx % 3 !== 0 || card.querySelector(".aran-card-stamp")) return;
     const st = document.createElement("img");
@@ -251,7 +251,7 @@ function cleanAndEnhanceCharacterModal() {
   if (!modal.querySelector(".aran-modal-doodle")) {
     modal.style.position = "relative";
     const cat = document.createElement("img");
-    cat.src = "doodles/d (6).png";
+    cat.src = "doodles/c (6).png";
     cat.className = "doodle-sketch aran-modal-doodle";
     cat.style.cssText = "position:absolute;bottom:10px;right:14px;width:82px;opacity:0.92;";
     cat.onerror = function() { this.remove(); };
@@ -272,7 +272,7 @@ function decorateSubPages() {
     const bar = document.createElement("div");
     bar.className = "aran-cal-doodles";
     bar.style.cssText = "background:#fffdf8;border:2.5px dashed #2b7a9b;border-radius:12px;padding:10px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;";
-    bar.innerHTML = '<div style="display:flex;align-items:center;gap:12px"><img src="doodles/n (5).jfif" class="doodle-sketch" style="width:70px" onerror="this.remove()"><div><b style="font-size:18px;color:#231f20">🌈 Календарь баннеров и событий P5X</b><div style="font-size:14.5px;color:#4a403a">Отмечаем крутки, праздники и будущих Фантомов в альбоме Аран!</div></div></div><img src="doodles/d (10).png" class="doodle-sketch" style="width:66px" onerror="this.remove()">';
+    bar.innerHTML = '<div style="display:flex;align-items:center;gap:12px"><img src="doodles/c (5).png" class="doodle-sketch" style="width:70px" onerror="this.remove()"><div><b style="font-size:18px;color:#231f20">🌈 Календарь баннеров и событий P5X</b><div style="font-size:14.5px;color:#4a403a">Отмечаем крутки, праздники и будущих Фантомов в альбоме Аран!</div></div></div><img src="doodles/c (10).png" class="doodle-sketch" style="width:66px" onerror="this.remove()">';
     cal.prepend(bar);
   }
 }

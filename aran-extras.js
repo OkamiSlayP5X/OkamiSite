@@ -491,6 +491,51 @@
 
     var tabsBar = modal.querySelector(".guide-tabs");
     if (tabsBar && !tabsBar.querySelector("#aranCopyBuildBtn")) {
+      function copyValue(value, fallback) {
+        if (value === null || value === undefined) return fallback || "";
+        if (Array.isArray(value)) return value.map(function(item) { return copyValue(item, ""); }).filter(Boolean).join(" / ");
+        if (typeof value === "object") return value.name || value.title || value.desc || JSON.stringify(value);
+        return String(value).trim() || (fallback || "");
+      }
+      function getCopyBuildData() {
+        var active = window.findExactCharObj ? window.findExactCharObj(modal, heroName) : null;
+        if (!active) {
+          var activeId = modal.dataset.activeCharId || "";
+          active = (window.P5X_CHARACTERS || []).find(function(x) { return x.id === activeId || x.name === heroName; });
+        }
+        active = active || {};
+        var rev = Array.isArray(active.revelations)
+          ? { mainSet: active.revelations[0], subSet: active.revelations[1] }
+          : (active.revelations || {});
+        var slots = rev.slots || rev.slotStats || {};
+        var slotNames = [
+          ["Солнце", slots.sun || slots.solar || slots["sun"]],
+          ["Луна", slots.moon || slots.lunar || slots["moon"]],
+          ["Звезда", slots.star || slots.stellar || slots["star"]],
+          ["Планета", slots.planet || slots["planet"]]
+        ];
+        var statParts = slotNames.map(function(item) {
+          return item[0] + ": " + copyValue(item[1], "—");
+        });
+        var targetStats = Array.isArray(active.targetStats) ? active.targetStats.map(function(row) {
+          var val = row && (row.stats || [row.ehr, row.spd, row.atk, row.hp, row.def].filter(Boolean).join(" • "));
+          return row && (row.level || val) ? (row.level ? row.level + " — " : "") + copyValue(val, "") : "";
+        }).filter(Boolean) : [];
+        var substats = Array.isArray(rev.substats) ? rev.substats.map(function(x) { return copyValue(x, ""); }).filter(Boolean) : [];
+        var weapons = [
+          "5★: " + copyValue(active.weapon5 && active.weapon5.name ? active.weapon5.name : active.weapon5, "—"),
+          "4★: " + copyValue(active.weapon4, "—")
+        ];
+        return {
+          name: active.name || heroName,
+          cards: [rev.mainSet || rev.space, rev.subSet || rev.subset].map(function(x) { return copyValue(x, ""); }).filter(Boolean),
+          stats: statParts,
+          targetStats: targetStats,
+          substats: substats,
+          priority: copyValue(active.skillPriority || active.skillPriorityText, "—"),
+          weapons: weapons
+        };
+      }
       var btn = document.createElement("button");
       btn.id = "aranCopyBuildBtn";
       btn.type = "button";
@@ -498,21 +543,24 @@
       btn.style.cssText = "margin-left:auto !important;background:#ffe07d !important;color:#231f20 !important;border:2px solid #231f20 !important;font-weight:900 !important;box-shadow:2px 2px 0 #231f20 !important";
       btn.textContent = "✎ Скопировать билд";
       btn.onclick = function() {
-        var name = (modal.querySelector("h2") ? modal.querySelector("h2").textContent : "").trim();
-        var cards = Array.from(modal.querySelectorAll(".rev-card-item h4")).map(function(x) { return x.textContent.trim(); }).join(" + ");
-        var slots = Array.from(modal.querySelectorAll(".rev-slot")).map(function(s) {
-          var k = s.querySelector(".rev-slot-name");
-          var v = s.querySelector(".rev-slot-val");
-          return (k ? k.textContent.trim() : "") + ": " + (v ? v.textContent.trim() : "");
-        }).join(" | ");
-        var prio = Array.from(modal.querySelectorAll(".prio-step")).map(function(p) { return p.textContent.trim(); }).join(" → ");
-        var text = "★ P5X Гайд (Aran Studio) • " + name + "\n" +
-                   (cards ? "🃏 Арканы: " + cards + "\n" : "") +
-                   (slots ? "🧭 Статы: " + slots + "\n" : "") +
-                   (prio ? "⚡ Приоритет навыков: " + prio : "");
-        navigator.clipboard.writeText(text.trim());
-        btn.textContent = "Скопировано ✓";
-        setTimeout(function() { btn.textContent = "✎ Скопировать билд"; }, 1800);
+        var data = getCopyBuildData();
+        var lines = ["★ P5X Гайд (Aran Studio) • " + data.name];
+        if (data.cards.length) lines.push("🃏 Карты Откровений: " + data.cards.join(" + "));
+        lines.push("🧭 Статы: " + data.stats.join(" | "));
+        if (data.targetStats.length) lines.push("🎯 Целевые статы: " + data.targetStats.join("; "));
+        if (data.substats.length) lines.push("➕ Доп. статы: " + data.substats.join(" | "));
+        lines.push("⚡ Приоритет навыков: " + data.priority);
+        lines.push("⚔ Оружие: " + data.weapons.join(" | "));
+        var text = lines.join("\n").trim();
+        var copied = navigator.clipboard && navigator.clipboard.writeText
+          ? navigator.clipboard.writeText(text)
+          : Promise.reject(new Error("Clipboard API недоступен"));
+        copied.then(function() {
+          btn.textContent = "Скопировано ✓";
+          setTimeout(function() { btn.textContent = "✎ Скопировать билд"; }, 1800);
+        }).catch(function() {
+          window.prompt("Скопируйте билд вручную:", text);
+        });
       };
       tabsBar.appendChild(btn);
     }

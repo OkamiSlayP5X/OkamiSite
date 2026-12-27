@@ -1077,6 +1077,7 @@ window.P5X_GALLERY = [
     }
     updateMoreButton(pending.length - count);
   }
+  window.aranRevealGalleryBatch = revealNextBatch;
 
   function updateMoreButton(leftCount){
     var btnWrap = document.getElementById('aranGalleryMoreWrap');

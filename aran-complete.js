@@ -896,7 +896,7 @@ window.openAranPhotoZoom = function(src, cap) {
     page.style.display = "block";
     const all = Array.isArray(window.P5X_GALLERY) ? window.P5X_GALLERY : [];
     const cards = all.slice(0, 48).map(function(item) {
-      return '<div class="aran-photo-card"><div class="aran-photo-frame"><img src="' + encodeURI(item.src) + '" loading="lazy" onerror="this.closest(\'.aran-photo-card\').remove()"></div><div class="aran-photo-cap">✎ ' + (item.title || "Снимок") + '</div></div>';
+      return '<div class="aran-photo-card"><div class="aran-photo-frame"><img data-lazy-src="' + encodeURI(item.src) + '" loading="lazy" onerror="this.closest(\'.aran-photo-card\').remove()"></div><div class="aran-photo-cap">✎ ' + (item.title || "Снимок") + '</div></div>';
     }).join("");
     page.innerHTML = '<div class="aran-gal-book"><div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2.5px dashed #231f20;padding-bottom:14px"><h2 style="font-size:38px;margin:0">🖼️ Галерея Метавселенной (' + all.length + ')</h2><button type="button" onclick="closeSubPages()" class="btn-sketch">← В альбом</button></div><div class="aran-gal-grid">' + cards + '</div></div>';
     window.scrollTo(0, 0);
@@ -1532,10 +1532,11 @@ window.openAranPhotoZoom = function(src, cap) {
         var ttl = (item.title || "Снимок").replace(/"/g, "&quot;");
         return '<div class="aran-photo-card" data-full-src="' + encodeURI(item.src) +
           '" data-full-title="' + ttl + '">' +
-          '<div class="aran-photo-frame"><img src="' + encodeURI(item.src) +
+          '<div class="aran-photo-frame"><img data-lazy-src="' + encodeURI(item.src) +
           '" loading="lazy" onerror="this.closest(\'.aran-photo-card\').remove()"></div>' +
           '<div class="aran-photo-cap">✎ ' + (item.title || "Снимок") + "</div></div>";
       }).join("");
+      if (typeof window.aranRevealGalleryBatch === "function") window.aranRevealGalleryBatch();
     }
 
     var oldBar = book.querySelector(".aran-gal-controls");

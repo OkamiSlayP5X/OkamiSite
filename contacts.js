@@ -13,11 +13,11 @@ function openContactsPage() {
   page.style.cssText += "background-color:#fbf5e8;border:3px solid #231f20;border-radius:16px;padding:24px 26px 32px;box-shadow:0 14px 30px rgba(0,0,0,0.5);position:relative;";
 
   const links = [
-    { title: "YouTube — Радио Персоны", desc: "Пересказы сюжета, история Аран и гайды по Persona 5X", url: "https://youtube.com", btn: "Перейти на канал ▶", color: "#d92b3a", doodle: "doodles/d (3).png" },
-    { title: "Telegram-канал", desc: "Свежие новости, промокоды, сливы баннеров и анонсы стримов", url: "https://t.me", btn: "Открыть Telegram ✈", color: "#2b7a9b", doodle: "doodles/d (5).png" },
-    { title: "Discord-сервер", desc: "Помощь со сборками, обсуждение 5-й главы и поиск друзей", url: "https://discord.com", btn: "Вступить в Discord 💬", color: "#5865F2", doodle: "doodles/d (1).png" },
-    { title: "DonationAlerts", desc: "Поддержать развитие альбома и выход новых видеороликов", url: "https://donationalerts.com", btn: "Поддержать на DA ❤", color: "#e67e22", doodle: "doodles/d (10).png" },
-    { title: "DonatePay", desc: "Альтернативный способ поддержать автора скетчбука", url: "https://donatepay.ru", btn: "Поддержать на DP ★", color: "#2e8b57", doodle: "doodles/d (2).png" }
+    { title: "YouTube — Радио Персоны", desc: "Пересказы сюжета и новости Persona 5X", url: "https://youtube.com", btn: "Слушать эфир ▶", color: "#d92b3a", doodle: "doodles/c (3).png" },
+    { title: "Telegram-канал", desc: "Свежие новости, промокоды, сливы баннеров и анонсы стримов", url: "https://t.me", btn: "Открыть Telegram ✈", color: "#2b7a9b", doodle: "doodles/c (5).png" },
+    { title: "Discord-сервер", desc: "Помощь со сборками, обсуждение 5-й главы и поиск друзей", url: "https://discord.com", btn: "Вступить в Discord 💬", color: "#5865F2", doodle: "doodles/c (1).png" },
+    { title: "DonationAlerts", desc: "Поддержать развитие альбома и выход новых видеороликов", url: "https://donationalerts.com", btn: "Поддержать на DA ❤", color: "#e67e22", doodle: "doodles/c (10).png" },
+    { title: "DonatePay", desc: "Альтернативный способ поддержать автора скетчбука", url: "https://donatepay.ru", btn: "Поддержать на DP ★", color: "#2e8b57", doodle: "doodles/c (2).png" }
   ];
   const cardsHtml = links.map(function(item) {
     return '<div style="background:#fffdf8;border:2.5px solid #231f20;border-radius:12px;padding:16px 18px;box-shadow:4px 4px 0 ' + item.color + ';position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:12px">' +
@@ -33,7 +33,7 @@ function openContactsPage() {
         '<img src="aran/10.png" style="width:62px;height:62px;object-fit:contain" onerror="this.remove()">' +
         '<div><span style="background:#d92b3a;color:#fff;padding:2px 10px;border-radius:6px;font-size:13px">СВЯЗЬ С АВТОРОМ</span><h2 style="font-size:38px;color:#231f20;margin:2px 0 0">Контакты и поддержка проекта</h2></div>' +
       '</div>' +
-      '<img src="doodles/n (1).jfif" class="doodle-sketch" style="width:86px" onerror="this.remove()">' +
+      '<img src="doodles/c (1).png" class="doodle-sketch" style="width:86px" onerror="this.remove()">' +
     '</div>' +
     '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">' + cardsHtml + '</div>';
 }
