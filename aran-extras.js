@@ -1896,9 +1896,11 @@ window.ARAN_CUSTOM_TERMS = Object.assign(window.ARAN_CUSTOM_TERMS || {}, {
 
 
 
+
+
 /* === НАДЁЖНЫЙ ФИКС КНОПКИ СКОПИРОВАТЬ БИЛД === */
 (function(){
-  function buildTextFromHero(name){
+  function buildTextFromHero(name, modal){
     var list = window.P5X_CHARACTERS || [];
     var c = null;
     for (var i = 0; i < list.length; i++){
@@ -1910,40 +1912,43 @@ window.ARAN_CUSTOM_TERMS = Object.assign(window.ARAN_CUSTOM_TERMS || {}, {
     var lines = ["★ P5X Гайд (Aran Studio) • " + c.name + (c.codename ? " (" + c.codename + ")" : "")];
     if (c.role || c.element) lines.push("🎭 Роль: " + [c.role, c.element].filter(Boolean).join(" • "));
 
-    // Откровения (поддержка cards, revelations, build.revelations)
+    // Откровения из объекта персонажа или из открытой вкладки
     var revs = c.revelations || c.cards || (c.build && c.build.revelations) || [];
+    var revNames = [];
     if (Array.isArray(revs) && revs.length){
-      var revNames = revs.map(function(r){
+      revNames = revs.map(function(r){
         if (typeof r === "string") return r;
         var s = r.set || r.main || r.name || r.title || "";
         var sub = r.subset || r.subSet || r.sub || r.arcana || "";
         return sub ? (s + " + " + sub) : s;
       }).filter(Boolean);
-      if (revNames.length) lines.push("🃏 Откровения: " + revNames.join(" / "));
     }
+    if (!revNames.length && modal){
+      var revEls = modal.querySelectorAll(".rev-set-name, .revelation-title, [class*='rev'] b, [class*='card-set']");
+      for (var rIdx = 0; rIdx < revEls.length; rIdx++){
+        var rt = (revEls[rIdx].textContent || "").trim();
+        if (rt && revNames.indexOf(rt) === -1) revNames.push(rt);
+      }
+    }
+    if (revNames.length) lines.push("🃏 Откровения: " + revNames.join(" / "));
 
-    // Статы (поддержка mainStats, stats, build.stats)
-    var st = c.mainStats || c.stats || (c.build && c.build.stats) || {};
+    // Статы из объекта или из текста вкладки Сборка
     var statParts = [];
-    if (Array.isArray(st)){
-      statParts = st.map(function(x){ return typeof x === "string" ? x : ((x.slot || x.label || "") + ": " + (x.stat || x.val || x.value || "")); }).filter(Boolean);
-    } else if (st && typeof st === "object"){
-      var mapKeys = [["sun","Солнце"],["moon","Луна"],["star","Звезда"],["planet","Планета"],["sky","Небо"],["earth","Земля"]];
-      for (var k = 0; k < mapKeys.length; k++){
-        var val = st[mapKeys[k][0]] || st[mapKeys[k][1]];
-        if (val) statParts.push(mapKeys[k][1] + ": " + val);
-      }
-      if (!statParts.length){
-        Object.keys(st).forEach(function(k){ if (st[k] && typeof st[k] === "string") statParts.push(k + ": " + st[k]); });
-      }
+    var st = c.mainStats || c.stats || (c.build && c.build.stats) || {};
+    var mapKeys = [["sun","Солнце"],["moon","Луна"],["star","Звезда"],["planet","Планета"]];
+    for (var k = 0; k < mapKeys.length; k++){
+      var val = st[mapKeys[k][0]] || st[mapKeys[k][1]];
+      if (val) statParts.push(mapKeys[k][1] + ": " + val);
+    }
+    if (!statParts.length && modal){
+      var mTxt = modal.innerText || "";
+      ["Солнце","Луна","Звезда","Планета"].forEach(function(slot){
+        var rx = new RegExp(slot + "\\s*[:\\-—]\\s*([^\\n|•]+)", "i");
+        var mm = mTxt.match(rx);
+        if (mm && mm[1].trim()) statParts.push(slot + ": " + mm[1].trim());
+      });
     }
     if (statParts.length) lines.push("🧭 Статы: " + statParts.join(" | "));
-
-    var subs = c.substats || c.subStats || (c.build && c.build.substats);
-    if (subs){
-      var ss = Array.isArray(subs) ? subs.join(", ") : subs;
-      if (ss) lines.push("🎯 Доп. статы: " + ss);
-    }
 
     if (c.skillPriority){
       var sp = Array.isArray(c.skillPriority) ? c.skillPriority.join(" > ") : c.skillPriority;
@@ -1951,7 +1956,10 @@ window.ARAN_CUSTOM_TERMS = Object.assign(window.ARAN_CUSTOM_TERMS || {}, {
     }
 
     if (c.weapon5 && c.weapon5.name) lines.push("⚔️ 5★ Оружие: " + c.weapon5.name);
-    if (c.weapon4) lines.push("🗡️ 4★ Оружие: " + (typeof c.weapon4 === "string" ? c.weapon4.split("—")[0].trim() : (c.weapon4.name || "")));
+    if (c.weapon4){
+      var w4 = typeof c.weapon4 === "string" ? c.weapon4.split(/[—:]/)[0].trim() : (c.weapon4.name || "");
+      if (w4) lines.push("🗡️ 4★ Оружие: " + w4);
+    }
 
     lines.push("📖 Полный гайд: " + siteUrl);
     return lines.join("\n");
@@ -1967,7 +1975,7 @@ window.ARAN_CUSTOM_TERMS = Object.assign(window.ARAN_CUSTOM_TERMS || {}, {
 
     var modal = btn.closest(".modal, [id*='Modal'], [class*='modal']") || document.body;
     var h2 = modal.querySelector("h2");
-    var out = buildTextFromHero(h2 ? h2.textContent.trim() : "Персонаж");
+    var out = buildTextFromHero(h2 ? h2.textContent.trim() : "Персонаж", modal);
 
     function done(){
       var old = btn.textContent;
