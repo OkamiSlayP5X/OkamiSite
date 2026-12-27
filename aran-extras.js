@@ -1901,11 +1901,7 @@ window.ARAN_CUSTOM_TERMS = Object.assign(window.ARAN_CUSTOM_TERMS || {}, {
 /* === НАДЁЖНЫЙ ФИКС КНОПКИ СКОПИРОВАТЬ БИЛД === */
 (function(){
   function buildTextFromHero(name, modal){
-    var list = window.P5X_CHARACTERS || [];
-    var c = null;
-    for (var i = 0; i < list.length; i++){
-      if (list[i] && list[i].name && name.indexOf(list[i].name) !== -1){ c = list[i]; break; }
-    }
+    var c = window.findExactCharObj ? window.findExactCharObj(modal, name) : null;
     var siteUrl = "https:\x2f\x2fokamislayp5x.github.io\x2fOkamiSite\x2f";
     if (!c) return "★ P5X Гайд (Aran Studio) • " + name + "\n📖 Полный гайд: " + siteUrl;
 
@@ -1913,7 +1909,8 @@ window.ARAN_CUSTOM_TERMS = Object.assign(window.ARAN_CUSTOM_TERMS || {}, {
     if (c.role || c.element) lines.push("🎭 Роль: " + [c.role, c.element].filter(Boolean).join(" • "));
 
     // Откровения из объекта персонажа или из открытой вкладки
-    var revs = c.revelations || c.cards || (c.build && c.build.revelations) || [];
+    var rev = c.revelations || (c.build && c.build.revelations) || {};
+    var revs = Array.isArray(rev) ? rev : [];
     var revNames = [];
     if (Array.isArray(revs) && revs.length){
       revNames = revs.map(function(r){
@@ -1922,6 +1919,11 @@ window.ARAN_CUSTOM_TERMS = Object.assign(window.ARAN_CUSTOM_TERMS || {}, {
         var sub = r.subset || r.subSet || r.sub || r.arcana || "";
         return sub ? (s + " + " + sub) : s;
       }).filter(Boolean);
+    }
+    if (!Array.isArray(rev)) {
+      var mainSet = rev.mainSet || "";
+      var subSet = rev.subSet || rev.subset || "";
+      if (mainSet || subSet) revNames.push(subSet ? (mainSet + " + " + subSet) : mainSet);
     }
     if (!revNames.length && modal){
       var revEls = modal.querySelectorAll(".rev-set-name, .revelation-title, [class*='rev'] b, [class*='card-set']");
@@ -1934,12 +1936,13 @@ window.ARAN_CUSTOM_TERMS = Object.assign(window.ARAN_CUSTOM_TERMS || {}, {
 
     // Статы из объекта или из текста вкладки Сборка
     var statParts = [];
-    var st = c.mainStats || c.stats || (c.build && c.build.stats) || {};
+    var st = rev.slots || c.mainStats || c.stats || (c.build && c.build.stats) || {};
     var mapKeys = [["sun","Солнце"],["moon","Луна"],["star","Звезда"],["planet","Планета"]];
     for (var k = 0; k < mapKeys.length; k++){
       var val = st[mapKeys[k][0]] || st[mapKeys[k][1]];
       if (val) statParts.push(mapKeys[k][1] + ": " + val);
     }
+    if (rev.substats && rev.substats.length) lines.push("📌 Сабстаты: " + rev.substats.join(" > "));
     if (!statParts.length && modal){
       var mTxt = modal.innerText || "";
       ["Солнце","Луна","Звезда","Планета"].forEach(function(slot){
@@ -1957,7 +1960,7 @@ window.ARAN_CUSTOM_TERMS = Object.assign(window.ARAN_CUSTOM_TERMS || {}, {
 
     if (c.weapon5 && c.weapon5.name) lines.push("⚔️ 5★ Оружие: " + c.weapon5.name);
     if (c.weapon4){
-      var w4 = typeof c.weapon4 === "string" ? c.weapon4.split(/[—:]/)[0].trim() : (c.weapon4.name || "");
+      var w4 = typeof c.weapon4 === "string" ? c.weapon4.split(/[-—:]/)[0].trim() : (c.weapon4.name || "");
       if (w4) lines.push("🗡️ 4★ Оружие: " + w4);
     }
 

@@ -305,7 +305,6 @@ window.openAranPhotoZoom = function(src, cap) {
     if (document.getElementById("aranCleanMasterCss")) return;
     const fl = document.createElement("link");
     fl.rel = "stylesheet";
-      ""
     document.head.appendChild(fl);
 
     const penUrl = buildPencilCursorUrl();
