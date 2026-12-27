@@ -1894,6 +1894,8 @@ window.ARAN_CUSTOM_TERMS = Object.assign(window.ARAN_CUSTOM_TERMS || {}, {
 
 
 
+
+
 /* === НАДЁЖНЫЙ ФИКС КНОПКИ СКОПИРОВАТЬ БИЛД === */
 (function(){
   function buildTextFromHero(name){
@@ -1902,31 +1904,44 @@ window.ARAN_CUSTOM_TERMS = Object.assign(window.ARAN_CUSTOM_TERMS || {}, {
     for (var i = 0; i < list.length; i++){
       if (list[i] && list[i].name && name.indexOf(list[i].name) !== -1){ c = list[i]; break; }
     }
-    if (!c) return "★ P5X Гайд (Aran Studio) • " + name;
+    var siteUrl = "https:\x2f\x2fokamislayp5x.github.io\x2fOkamiSite\x2f";
+    if (!c) return "★ P5X Гайд (Aran Studio) • " + name + "\n📖 Полный гайд: " + siteUrl;
 
     var lines = ["★ P5X Гайд (Aran Studio) • " + c.name + (c.codename ? " (" + c.codename + ")" : "")];
     if (c.role || c.element) lines.push("🎭 Роль: " + [c.role, c.element].filter(Boolean).join(" • "));
 
-    if (c.revelations && c.revelations.length){
-      var revNames = c.revelations.map(function(r){
+    // Откровения (поддержка cards, revelations, build.revelations)
+    var revs = c.revelations || c.cards || (c.build && c.build.revelations) || [];
+    if (Array.isArray(revs) && revs.length){
+      var revNames = revs.map(function(r){
         if (typeof r === "string") return r;
-        var s = r.set || r.name || "";
-        var sub = r.subset || r.subSet || r.arcana || "";
+        var s = r.set || r.main || r.name || r.title || "";
+        var sub = r.subset || r.subSet || r.sub || r.arcana || "";
         return sub ? (s + " + " + sub) : s;
       }).filter(Boolean);
       if (revNames.length) lines.push("🃏 Откровения: " + revNames.join(" / "));
     }
 
-    var st = c.mainStats || c.stats || {};
+    // Статы (поддержка mainStats, stats, build.stats)
+    var st = c.mainStats || c.stats || (c.build && c.build.stats) || {};
     var statParts = [];
-    if (st.sun) statParts.push("Солнце: " + st.sun);
-    if (st.moon) statParts.push("Луна: " + st.moon);
-    if (st.star) statParts.push("Звезда: " + st.star);
-    if (st.planet) statParts.push("Планета: " + st.planet);
+    if (Array.isArray(st)){
+      statParts = st.map(function(x){ return typeof x === "string" ? x : ((x.slot || x.label || "") + ": " + (x.stat || x.val || x.value || "")); }).filter(Boolean);
+    } else if (st && typeof st === "object"){
+      var mapKeys = [["sun","Солнце"],["moon","Луна"],["star","Звезда"],["planet","Планета"],["sky","Небо"],["earth","Земля"]];
+      for (var k = 0; k < mapKeys.length; k++){
+        var val = st[mapKeys[k][0]] || st[mapKeys[k][1]];
+        if (val) statParts.push(mapKeys[k][1] + ": " + val);
+      }
+      if (!statParts.length){
+        Object.keys(st).forEach(function(k){ if (st[k] && typeof st[k] === "string") statParts.push(k + ": " + st[k]); });
+      }
+    }
     if (statParts.length) lines.push("🧭 Статы: " + statParts.join(" | "));
 
-    if (c.substats || c.subStats){
-      var ss = Array.isArray(c.substats || c.subStats) ? (c.substats || c.subStats).join(", ") : (c.substats || c.subStats);
+    var subs = c.substats || c.subStats || (c.build && c.build.substats);
+    if (subs){
+      var ss = Array.isArray(subs) ? subs.join(", ") : subs;
       if (ss) lines.push("🎯 Доп. статы: " + ss);
     }
 
@@ -1938,23 +1953,21 @@ window.ARAN_CUSTOM_TERMS = Object.assign(window.ARAN_CUSTOM_TERMS || {}, {
     if (c.weapon5 && c.weapon5.name) lines.push("⚔️ 5★ Оружие: " + c.weapon5.name);
     if (c.weapon4) lines.push("🗡️ 4★ Оружие: " + (typeof c.weapon4 === "string" ? c.weapon4.split("—")[0].trim() : (c.weapon4.name || "")));
 
-    lines.push("📖 Полный гайд: https://github.io");
+    lines.push("📖 Полный гайд: " + siteUrl);
     return lines.join("\n");
   }
 
   document.addEventListener("click", function(e){
     var btn = e.target && e.target.closest("button");
     if (!btn) return;
-    var txt = (btn.textContent || "").trim();
-    if (txt.indexOf("Скопировать билд") === -1) return;
+    if ((btn.textContent || "").indexOf("Скопировать билд") === -1) return;
 
     e.preventDefault();
     e.stopImmediatePropagation();
 
     var modal = btn.closest(".modal, [id*='Modal'], [class*='modal']") || document.body;
     var h2 = modal.querySelector("h2");
-    var heroName = h2 ? h2.textContent.trim() : "Персонаж";
-    var out = buildTextFromHero(heroName);
+    var out = buildTextFromHero(h2 ? h2.textContent.trim() : "Персонаж");
 
     function done(){
       var old = btn.textContent;
