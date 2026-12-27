@@ -329,7 +329,7 @@ window.openAranPhotoZoom = function(src, cap) {
       "body.aran-big-story #aranHeroMascot img { height: 100% !important; object-fit: cover !important; mix-blend-mode: lighten !important; filter: saturate(1.25) contrast(1.08) brightness(1.06) drop-shadow(0 0 18px rgba(255,92,138,0.35)) !important; -webkit-mask-image: none; mask-image: none; }",
       "#aranFloatingParticles { position: fixed; left: 8px; top: 90px; width: 390px; height: calc(100vh - 100px); pointer-events: none; z-index: 6; overflow: hidden; }",
       ".aran-f-particle { position: absolute; font-size: 18px; pointer-events: none; animation: aranSparkRise 3.6s ease-out forwards; text-shadow: 0 2px 6px rgba(0,0,0,0.45); }",
-      "#aranSpeechCloud { position: fixed; left: 215px; top: 124px; max-width: 225px; background: #fffdf8; color: #231f20; border: 2.5px solid #231f20; border-radius: 16px 16px 16px 4px; padding: 10px 13px; font-size: 14px; line-height: 1.3; box-shadow: 4px 5px 0 #ff4d79; z-index: 950; pointer-events: none; opacity: 0; transform: translateY(6px) scale(0.95); transition: opacity 0.2s, transform 0.2s; }",
+      "#aranSpeechCloud { position: fixed; left: 215px; top: 86px !important; height: auto !important; min-height: 0 !important; max-height: none !important; padding: 8px 12px !important; max-width: 225px; background: #fffdf8; color: #231f20; border: 2.5px solid #231f20; border-radius: 16px 16px 16px 4px; font-size: 14px; line-height: 1.3; box-shadow: 4px 5px 0 #ff4d79; z-index: 950; pointer-events: none; opacity: 0; transform: translateY(6px) scale(0.95); transition: opacity 0.2s, transform 0.2s; }",
       "#aranSpeechCloud.visible { opacity: 1; transform: translateY(0) scale(1); }",
       ".topbar { position: sticky !important; top: 0 !important; z-index: 900 !important; background: #181514 !important; border-bottom: 3px solid #d92b3a !important; box-shadow: 0 4px 16px rgba(0,0,0,0.5) !important; padding: 10px 0 !important; }",
       ".topbar .container { max-width: none !important; padding: 0 24px !important; display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 12px !important; }",
@@ -1285,7 +1285,7 @@ window.openAranPhotoZoom = function(src, cap) {
           ? window.aranPickCloudQuote(nm)
           : "Я сделала карандашные пометки на полях про этого Фантома — загляни внутрь! ✎";
         cloud.innerHTML = '<b style="color:#d92b3a">✎ Аран:</b> ' + msg;
-        cloud.style.top = "124px";
+        cloud.style.top = "86px";
         cloud.style.left = "215px";
         cloud.classList.add("visible");
         clearTimeout(hideTimer);

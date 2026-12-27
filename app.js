@@ -673,11 +673,11 @@ function openGuide(c, tab, ref) {
     );
     const trackHtml = tg("div", 'class="core100-track"',
       tg("span", 'style="font-size:12px;font-weight:900;color:#231f20"', "🧭 Шкала Ядра:") +
-      tg("span", 'class="core100-step lit"', "LV1 • Потенциал I") +
+      tg("span", 'class="core100-step lit"', c.id === "cherish" && mc.nodes[0] ? "LV1 • " + mc.nodes[0].name : "LV1 • Потенциал I") +
       tg("span", 'style="font-weight:900;color:#d92b3a"', "➔") +
-      tg("span", 'class="core100-step ' + (lv === 0 || lv >= 2 ? "lit" : "") + '"', "LV2 • Потенциал II") +
+      tg("span", 'class="core100-step ' + (lv === 0 || lv >= 2 ? "lit" : "") + '"', c.id === "cherish" && mc.nodes[1] ? "LV2 • " + mc.nodes[1].name : "LV2 • Потенциал II") +
       tg("span", 'style="font-weight:900;color:#d92b3a"', "➔") +
-      tg("span", 'class="core100-step ' + (lv === 0 || lv === 3 ? "lit" : "") + '"', "LV3 • Пик 100 ур. ★")
+      tg("span", 'class="core100-step ' + (lv === 0 || lv === 3 ? "lit" : "") + '"', c.id === "cherish" && mc.nodes[2] ? "LV3 • " + mc.nodes[2].name : "LV3 • Пик 100 ур. ★")
     );
     const nodesHtml = (mc.nodes || []).map((nd, idx) =>
       tg("div", 'class="core100-node"',
