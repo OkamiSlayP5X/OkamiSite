@@ -498,10 +498,15 @@
         return String(value).trim() || (fallback || "");
       }
       function getCopyBuildData() {
-        var active = window.findExactCharObj ? window.findExactCharObj(modal, heroName) : null;
+        var titleEl = modal.querySelector("h2");
+        var currentName = titleEl ? titleEl.textContent.trim() : "Персонаж";
+        var active = window.findExactCharObj ? window.findExactCharObj(modal, currentName) : null;
         if (!active) {
           var activeId = modal.dataset.activeCharId || "";
-          active = (window.P5X_CHARACTERS || []).find(function(x) { return x.id === activeId || x.name === heroName; });
+          active = (window.P5X_CHARACTERS || []).find(function(x) {
+            return x.id === activeId || x.name === currentName ||
+              String(x.codename || "").toLowerCase() === currentName.toLowerCase();
+          });
         }
         active = active || {};
         var rev = Array.isArray(active.revelations)
@@ -527,7 +532,7 @@
           "4★: " + copyValue(active.weapon4, "—")
         ];
         return {
-          name: active.name || heroName,
+          name: active.name || currentName,
           cards: [rev.mainSet || rev.space, rev.subSet || rev.subset].map(function(x) { return copyValue(x, ""); }).filter(Boolean),
           stats: statParts,
           targetStats: targetStats,
@@ -540,28 +545,55 @@
       btn.id = "aranCopyBuildBtn";
       btn.type = "button";
       btn.className = "tab-btn";
-      btn.style.cssText = "margin-left:auto !important;background:#ffe07d !important;color:#231f20 !important;border:2px solid #231f20 !important;font-weight:900 !important;box-shadow:2px 2px 0 #231f20 !important";
+      btn.style.cssText = "margin-left:auto !important;background:#ffe07d !important;color:#231f20 !important;border:2px solid #231f20 !important;font-weight:900 !important;box-shadow:2px 2px 0 #231f20 !important;position:relative !important;z-index:20 !important;pointer-events:auto !important;cursor:pointer !important";
       btn.textContent = "✎ Скопировать билд";
-      btn.onclick = function() {
-        var data = getCopyBuildData();
-        var lines = ["★ P5X Гайд (Aran Studio) • " + data.name];
-        if (data.cards.length) lines.push("🃏 Карты Откровений: " + data.cards.join(" + "));
-        lines.push("🧭 Статы: " + data.stats.join(" | "));
-        if (data.targetStats.length) lines.push("🎯 Целевые статы: " + data.targetStats.join("; "));
-        if (data.substats.length) lines.push("➕ Доп. статы: " + data.substats.join(" | "));
-        lines.push("⚡ Приоритет навыков: " + data.priority);
-        lines.push("⚔ Оружие: " + data.weapons.join(" | "));
-        var text = lines.join("\n").trim();
-        var copied = navigator.clipboard && navigator.clipboard.writeText
-          ? navigator.clipboard.writeText(text)
-          : Promise.reject(new Error("Clipboard API недоступен"));
-        copied.then(function() {
+      btn.addEventListener("click", function(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        var text;
+        try {
+          var data = getCopyBuildData();
+          var lines = ["★ P5X Гайд (Aran Studio) • " + data.name];
+          if (data.cards.length) lines.push("🃏 Карты Откровений: " + data.cards.join(" + "));
+          lines.push("🧭 Статы: " + data.stats.join(" | "));
+          if (data.targetStats.length) lines.push("🎯 Целевые статы: " + data.targetStats.join("; "));
+          if (data.substats.length) lines.push("➕ Доп. статы: " + data.substats.join(" | "));
+          lines.push("⚡ Приоритет навыков: " + data.priority);
+          lines.push("⚔ Оружие: " + data.weapons.join(" | "));
+          text = lines.join("\n").trim();
+        } catch (error) {
+          text = "★ P5X Гайд (Aran Studio)\n" + (modal.querySelector("h2") || {}).textContent;
+        }
+        var done = function() {
           btn.textContent = "Скопировано ✓";
           setTimeout(function() { btn.textContent = "✎ Скопировать билд"; }, 1800);
-        }).catch(function() {
-          window.prompt("Скопируйте билд вручную:", text);
-        });
-      };
+        };
+        var fallbackCopy = function() {
+          var area = document.createElement("textarea");
+          area.value = text;
+          area.setAttribute("readonly", "");
+          area.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+          document.body.appendChild(area);
+          area.focus();
+          area.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) {}
+          area.remove();
+          if (ok) done();
+          else window.prompt("Скопируйте билд вручную:", text);
+        };
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            var copied = navigator.clipboard.writeText(text);
+            if (copied && typeof copied.then === "function") copied.then(done).catch(fallbackCopy);
+            else done();
+          } else {
+            fallbackCopy();
+          }
+        } catch (error) {
+          fallbackCopy();
+        }
+      });
       tabsBar.appendChild(btn);
     }
   }
@@ -1860,3 +1892,88 @@ window.ARAN_CUSTOM_TERMS = Object.assign(window.ARAN_CUSTOM_TERMS || {}, {
   document.head.appendChild(st);
 })();
 
+
+
+/* === НАДЁЖНЫЙ ФИКС КНОПКИ СКОПИРОВАТЬ БИЛД === */
+(function(){
+  function buildTextFromHero(name){
+    var list = window.P5X_CHARACTERS || [];
+    var c = null;
+    for (var i = 0; i < list.length; i++){
+      if (list[i] && list[i].name && name.indexOf(list[i].name) !== -1){ c = list[i]; break; }
+    }
+    if (!c) return "★ P5X Гайд (Aran Studio) • " + name;
+
+    var lines = ["★ P5X Гайд (Aran Studio) • " + c.name + (c.codename ? " (" + c.codename + ")" : "")];
+    if (c.role || c.element) lines.push("🎭 Роль: " + [c.role, c.element].filter(Boolean).join(" • "));
+
+    if (c.revelations && c.revelations.length){
+      var revNames = c.revelations.map(function(r){
+        if (typeof r === "string") return r;
+        var s = r.set || r.name || "";
+        var sub = r.subset || r.subSet || r.arcana || "";
+        return sub ? (s + " + " + sub) : s;
+      }).filter(Boolean);
+      if (revNames.length) lines.push("🃏 Откровения: " + revNames.join(" / "));
+    }
+
+    var st = c.mainStats || c.stats || {};
+    var statParts = [];
+    if (st.sun) statParts.push("Солнце: " + st.sun);
+    if (st.moon) statParts.push("Луна: " + st.moon);
+    if (st.star) statParts.push("Звезда: " + st.star);
+    if (st.planet) statParts.push("Планета: " + st.planet);
+    if (statParts.length) lines.push("🧭 Статы: " + statParts.join(" | "));
+
+    if (c.substats || c.subStats){
+      var ss = Array.isArray(c.substats || c.subStats) ? (c.substats || c.subStats).join(", ") : (c.substats || c.subStats);
+      if (ss) lines.push("🎯 Доп. статы: " + ss);
+    }
+
+    if (c.skillPriority){
+      var sp = Array.isArray(c.skillPriority) ? c.skillPriority.join(" > ") : c.skillPriority;
+      if (sp) lines.push("⚡ Навыки: " + sp);
+    }
+
+    if (c.weapon5 && c.weapon5.name) lines.push("⚔️ 5★ Оружие: " + c.weapon5.name);
+    if (c.weapon4) lines.push("🗡️ 4★ Оружие: " + (typeof c.weapon4 === "string" ? c.weapon4.split("—")[0].trim() : (c.weapon4.name || "")));
+
+    lines.push("📖 Полный гайд: https://github.io");
+    return lines.join("\n");
+  }
+
+  document.addEventListener("click", function(e){
+    var btn = e.target && e.target.closest("button");
+    if (!btn) return;
+    var txt = (btn.textContent || "").trim();
+    if (txt.indexOf("Скопировать билд") === -1) return;
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    var modal = btn.closest(".modal, [id*='Modal'], [class*='modal']") || document.body;
+    var h2 = modal.querySelector("h2");
+    var heroName = h2 ? h2.textContent.trim() : "Персонаж";
+    var out = buildTextFromHero(heroName);
+
+    function done(){
+      var old = btn.textContent;
+      btn.textContent = "✅ Билд скопирован!";
+      setTimeout(function(){ btn.textContent = old; }, 1800);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(out).then(done).catch(function(){
+        var ta = document.createElement("textarea");
+        ta.value = out; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); } catch(err){}
+        document.body.removeChild(ta);
+      });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = out; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(err){}
+      document.body.removeChild(ta);
+    }
+  }, true);
+})();
