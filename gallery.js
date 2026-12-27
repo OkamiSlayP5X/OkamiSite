@@ -1045,3 +1045,94 @@ window.P5X_GALLERY = [
     "title": "HIGHLIGHT: Анн Такамаки (Сцена)"
   }
 ];
+
+
+/* === УМНАЯ ЛЕНИВАЯ ЗАГРУЗКА ГАЛЕРЕИ (0 ЗАПРОСОВ ДО КЛИКА + ПОРЦИИ ПО 24 АРТА) === */
+(function(){
+  var BATCH_SIZE = 24;
+  var galOpened = false;
+
+  function suspendGalleryImages(root){
+    if (!root || !root.querySelectorAll) return;
+    var imgs = root.querySelectorAll('img');
+    for (var i = 0; i < imgs.length; i++){
+      var im = imgs[i];
+      var s = im.getAttribute('src');
+      if (s && s.indexOf('img/gallery/') !== -1 && !galOpened){
+        im.setAttribute('data-lazy-src', s);
+        im.removeAttribute('src');
+      }
+    }
+  }
+
+  function revealNextBatch(){
+    var grid = document.querySelector('#galleryFullPage .gallery-grid, #galleryGrid, [id*="gallery"] .grid, #galleryFullPage [style*="grid"]');
+    if (!grid) grid = document.getElementById('galleryFullPage') || document.body;
+    var pending = grid.querySelectorAll('img[data-lazy-src]');
+    var count = Math.min(BATCH_SIZE, pending.length);
+    for (var i = 0; i < count; i++){
+      var im = pending[i];
+      im.setAttribute('src', im.getAttribute('data-lazy-src'));
+      im.removeAttribute('data-lazy-src');
+    }
+    updateMoreButton(pending.length - count);
+  }
+
+  function updateMoreButton(leftCount){
+    var btnWrap = document.getElementById('aranGalleryMoreWrap');
+    var page = document.getElementById('galleryFullPage');
+    if (!page) return;
+    if (leftCount <= 0){
+      if (btnWrap) btnWrap.style.display = 'none';
+      return;
+    }
+    if (!btnWrap){
+      btnWrap = document.createElement('div');
+      btnWrap.id = 'aranGalleryMoreWrap';
+      btnWrap.style.cssText = 'text-align:center;margin:20px 0 10px';
+      btnWrap.innerHTML = '<button id="aranGalleryMoreBtn" style="background:#d92b3a;color:#fff;border:2.5px solid #231f20;border-radius:12px;padding:10px 22px;font-size:15px;font-weight:900;cursor:pointer;box-shadow:3px 4px 0 #231f20"></button>';
+      page.appendChild(btnWrap);
+      document.getElementById('aranGalleryMoreBtn').onclick = revealNextBatch;
+    }
+    btnWrap.style.display = 'block';
+    var btn = document.getElementById('aranGalleryMoreBtn');
+    if (btn) btn.textContent = '✨ Показать ещё 24 арта (осталось: ' + leftCount + ')';
+  }
+
+  function isGalleryVisible(){
+    var page = document.getElementById('galleryFullPage');
+    return page && page.offsetParent !== null && getComputedStyle(page).display !== 'none';
+  }
+
+  // Перехватываем создание картинок до открытия вкладки Галерея
+  suspendGalleryImages(document.body);
+  var mo = new MutationObserver(function(muts){
+    if (!galOpened){
+      if (isGalleryVisible()){
+        galOpened = true;
+        revealNextBatch();
+        return;
+      }
+      for (var i = 0; i < muts.length; i++){
+        for (var j = 0; j < muts[i].addedNodes.length; j++){
+          suspendGalleryImages(muts[i].addedNodes[j]);
+        }
+      }
+    } else {
+      // При фильтрации/поиске внутри открытой галереи
+      var pending = document.querySelectorAll('img[data-lazy-src]');
+      if (pending.length > 0) updateMoreButton(pending.length);
+    }
+  });
+  mo.observe(document.body, { childList: true, subtree: true });
+
+  document.addEventListener('click', function(e){
+    if (galOpened) return;
+    setTimeout(function(){
+      if (isGalleryVisible()){
+        galOpened = true;
+        revealNextBatch();
+      }
+    }, 60);
+  }, true);
+})();
