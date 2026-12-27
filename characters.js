@@ -105,8 +105,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Проклятье",
     "role": "Соло",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Двойная стихия",
       "Щит",
@@ -261,8 +260,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Огонь",
     "role": "Баффер",
-    "banner": "Ивентовый",
-    "version": "P3R",
+    "banner": "version": "P3R",
     "tags": [
       "Бафф атаки",
       "Бафф критов",
@@ -412,8 +410,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Психо",
     "role": "Хилл",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Щит",
       "Лечение",
@@ -604,8 +601,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Ветер",
     "role": "Аое",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Заряд HL",
       "Резонанс",
@@ -749,8 +745,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Огонь",
     "role": "Соло",
-    "banner": "Ивентовый",
-    "version": "P5D",
+    "banner": "version": "P5D",
     "tags": [
       "Поджог",
       "Пенетра"
@@ -895,8 +890,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "",
     "role": "Навигатор",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Бафф атаки",
       "Бафф крит. урона",
@@ -1116,8 +1110,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Ветер",
     "role": "Дебаффер",
-    "banner": "Ивентовый",
-    "version": "P5D",
+    "banner": "version": "P5D",
     "tags": [
       "Ветреное",
       "Снятие защиты",
@@ -1273,8 +1266,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Проклятье",
     "role": "Автономия",
-    "banner": "Ивентовый",
-    "version": "P5D",
+    "banner": "version": "P5D",
     "tags": [
       "Снятие защиты",
       "Бафф крит. урона",
@@ -1426,8 +1418,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Огнестрельный",
     "role": "Аое",
-    "banner": "Ивентовый",
-    "version": "P3R",
+    "banner": "version": "P3R",
     "tags": [
       "Преследование",
       "Пенетра"
@@ -1566,8 +1557,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Молния",
     "role": "Соло",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Заряд HL",
       "Щит"
@@ -1694,8 +1684,7 @@ window.P5X_CHARACTERS = [
     "rarity": 4,
     "element": "Проклятье",
     "role": "Дебаффер",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Снятие защиты",
       "Бафф атаки",
@@ -1841,8 +1830,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Проклятье",
     "role": "Дебаффер",
-    "banner": "Ивентовый",
-    "version": "P3R",
+    "banner": "version": "P3R",
     "tags": [
       "Снятие защиты",
       "Поджог",
@@ -1984,8 +1972,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Психо",
     "role": "Соло",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Доп. ход",
       "Бафф крит. шанса"
@@ -2128,8 +2115,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Огонь",
     "role": "Защита",
-    "banner": "Ивентовый",
-    "version": "P3R",
+    "banner": "version": "P3R",
     "tags": [
       "Щит",
       "Контратака",
@@ -2285,8 +2271,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Всемогущий",
     "role": "Автономия",
-    "banner": "Ивентовый",
-    "version": "P5R",
+    "banner": "version": "P5R",
     "tags": [
       "100 Ур.",
       "Двойная стихия",
@@ -2453,8 +2438,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Огнестрельный",
     "role": "Защита",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Щит",
       "Снятие защиты",
@@ -2599,8 +2583,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Свет",
     "role": "Аое",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Личный щит",
       "Бафф крит. урона"
@@ -2739,8 +2722,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Лёд",
     "role": "Соло",
-    "banner": "Ивентовый",
-    "version": "P3R",
+    "banner": "version": "P3R",
     "tags": [
       "Заморозка",
       "Снятие защиты",
@@ -2895,8 +2877,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Ядерный",
     "role": "Соло",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Преследование",
       "Резонанс"
@@ -3036,8 +3017,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Молния",
     "role": "Дебаффер",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Снятие защиты",
       "Шок"
@@ -3186,8 +3166,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Лёд",
     "role": "Аое",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Резонанс",
       "Заморозка"
@@ -3326,8 +3305,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Свет",
     "role": "Баффер",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Лечение",
       "Бафф атаки",
@@ -3469,8 +3447,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Проклятье",
     "role": "Соло",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "DoT"
     ],
@@ -3598,8 +3575,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Молния",
     "role": "Аое",
-    "banner": "Ивентовый",
-    "version": "P3R",
+    "banner": "version": "P3R",
     "tags": [
       "Резонанс",
       "Пенетра",
@@ -3739,8 +3715,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Ветер",
     "role": "Хилл",
-    "banner": "Ивентовый",
-    "version": "P3R",
+    "banner": "version": "P3R",
     "tags": [
       "100 Ур.",
       "Лечение",
@@ -3912,8 +3887,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Огонь",
     "role": "Соло",
-    "banner": "Ивентовый",
-    "version": "P3R",
+    "banner": "version": "P3R",
     "tags": [
       "Пенетра",
       "Бафф крит. урона",
@@ -4058,8 +4032,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "",
     "role": "Навигатор",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Бафф атаки",
       "Доп. ход",
@@ -4219,8 +4192,7 @@ window.P5X_CHARACTERS = [
     "rarity": 4,
     "element": "Свет",
     "role": "Баффер",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Бафф атаки",
       "Поджог",
@@ -4362,8 +4334,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Физич",
     "role": "Баффер",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Доп. ход",
       "Пробивание",
@@ -4528,8 +4499,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Всемогущий",
     "role": "Аое",
-    "banner": "Ивентовый",
-    "version": "P5R",
+    "banner": "version": "P5R",
     "tags": [
       "Снятие защиты",
       "Бафф атаки",
@@ -4670,8 +4640,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Лёд",
     "role": "Дебаффер",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Заморозка",
       "Снятие защиты",
@@ -4816,8 +4785,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Огонь",
     "role": "Аое",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "100 Ур.",
       "Поджог",
@@ -4977,8 +4945,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Ветер",
     "role": "Баффер",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "100 Ур.",
       "Бафф атаки",
@@ -5134,8 +5101,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Свет",
     "role": "Соло",
-    "banner": "Ивентовый",
-    "version": "P5R",
+    "banner": "version": "P5R",
     "tags": [
       "100 Ур.",
       "Преследование",
@@ -5303,8 +5269,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Огонь",
     "role": "Дебаффер",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Снятие защиты",
       "Резонанс",
@@ -5455,8 +5420,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Ветер",
     "role": "Соло",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "100 Ур.",
       "Двойная стихия",
@@ -5613,8 +5577,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Психо",
     "role": "Аое",
-    "banner": "Ивентовый",
-    "version": "P5",
+    "banner": "version": "P5",
     "tags": [
       "100 Ур.",
       "Преследование",
@@ -5768,8 +5731,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Лёд",
     "role": "Защита",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "100 Ур.",
       "Щит",
@@ -5938,8 +5900,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Физич",
     "role": "Соло",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "100 Ур.",
       "Кровотечение",
@@ -6094,8 +6055,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Психо",
     "role": "Хилл",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "100 Ур.",
       "Лечение",
@@ -6250,8 +6210,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Свет",
     "role": "Аое",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "100 Ур.",
       "Лечение"
@@ -6405,8 +6364,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Молния",
     "role": "Баффер",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "100 Ур.",
       "Заряд HL",
@@ -6603,8 +6561,7 @@ window.P5X_CHARACTERS = [
     "rarity": 4,
     "element": "",
     "role": "Навигатор",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Снятие защиты",
       "Лечение",
@@ -6744,8 +6701,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "",
     "role": "Навигатор",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "100 Ур.",
       "Бафф атаки",
@@ -6906,8 +6862,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Ядерный",
     "role": "Соло",
-    "banner": "Ивентовый",
-    "version": "P5",
+    "banner": "version": "P5",
     "tags": [
       "100 Ур.",
       "Пенетра",
@@ -7062,8 +7017,7 @@ window.P5X_CHARACTERS = [
     "rarity": 4,
     "element": "Ядерный",
     "role": "Дебаффер",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Снятие защиты",
       "Поджог",
@@ -7205,8 +7159,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Лёд",
     "role": "Аое",
-    "banner": "Ивентовый",
-    "version": "P5",
+    "banner": "version": "P5",
     "tags": [
       "100 Ур.",
       "Контратака",
@@ -7369,8 +7322,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Молния",
     "role": "Соло",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "100 Ур.",
       "Преследование",
@@ -7526,8 +7478,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Свет",
     "role": "Хилл",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "100 Ур.",
       "Лечение"
@@ -7704,8 +7655,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Проклятье",
     "role": "Аое",
-    "banner": "Ивентовый",
-    "version": "P5",
+    "banner": "version": "P5",
     "tags": [
       "100 Ур.",
       "Доп. ход"
@@ -7858,8 +7808,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Физич",
     "role": "Соло",
-    "banner": "Ивентовый",
-    "version": "P5",
+    "banner": "version": "P5",
     "tags": [
       "Снятие защиты",
       "Шок"
@@ -7998,8 +7947,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Ветер",
     "role": "Хилл",
-    "banner": "Ивентовый",
-    "version": "P5",
+    "banner": "version": "P5",
     "tags": [
       "Лечение",
       "Резонанс",
@@ -8139,8 +8087,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Огонь",
     "role": "Аое",
-    "banner": "Ивентовый",
-    "version": "P5",
+    "banner": "version": "P5",
     "tags": [
       "Поджог",
       "Лечение"
@@ -8279,8 +8226,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Проклятье",
     "role": "Дебаффер",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Снятие защиты",
       "Бафф скорости"
@@ -8420,8 +8366,7 @@ window.P5X_CHARACTERS = [
     "rarity": 4,
     "element": "Огонь",
     "role": "Хилл",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Лечение",
       "Бафф атаки",
@@ -8561,8 +8506,7 @@ window.P5X_CHARACTERS = [
     "rarity": 4,
     "element": "Молния",
     "role": "Соло",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Шок"
     ],
@@ -8700,8 +8644,7 @@ window.P5X_CHARACTERS = [
     "rarity": 4,
     "element": "Ядерный",
     "role": "Баффер",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Щит",
       "Бафф атаки",
@@ -8841,8 +8784,7 @@ window.P5X_CHARACTERS = [
     "rarity": 4,
     "element": "Лёд",
     "role": "Соло",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Заморозка",
       "Резонанс"
@@ -8981,8 +8923,7 @@ window.P5X_CHARACTERS = [
     "rarity": 4,
     "element": "",
     "role": "Навигатор",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Щит",
       "Бафф атаки",
@@ -9122,8 +9063,7 @@ window.P5X_CHARACTERS = [
     "rarity": 4,
     "element": "Ветер",
     "role": "Соло",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Ветреное",
       "Бафф скорости"
@@ -9262,8 +9202,7 @@ window.P5X_CHARACTERS = [
     "rarity": 4,
     "element": "Лёд",
     "role": "Защита",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Снятие защиты",
       "Заморозка",
@@ -9403,8 +9342,7 @@ window.P5X_CHARACTERS = [
     "rarity": 4,
     "element": "Свет",
     "role": "Защита",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Щит",
       "Бафф защиты"
@@ -9543,8 +9481,7 @@ window.P5X_CHARACTERS = [
     "rarity": 4,
     "element": "",
     "role": "Навигатор",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Бафф атаки",
       "Бафф защиты"
@@ -9683,8 +9620,7 @@ window.P5X_CHARACTERS = [
     "rarity": 4,
     "element": "Огонь",
     "role": "Дебаффер",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Поджог",
       "DoT"
@@ -9823,8 +9759,7 @@ window.P5X_CHARACTERS = [
     "rarity": 4,
     "element": "Психо",
     "role": "Баффер",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Бафф атаки"
     ],
@@ -9962,8 +9897,7 @@ window.P5X_CHARACTERS = [
     "rarity": 4,
     "element": "Проклятье",
     "role": "Соло",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "DoT",
       "Резонанс"
@@ -10102,8 +10036,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "Психо",
     "role": "Баффер",
-    "banner": "Ивентовый",
-    "version": "P5X",
+    "banner": "version": "P5X",
     "tags": [
       "Бафф атаки",
       "Бафф защиты"
@@ -10242,8 +10175,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "",
     "role": "Навигатор",
-    "banner": "Ивентовый",
-    "version": "P3R",
+    "banner": "version": "P3R",
     "tags": [
       "Бафф атаки",
       "Бафф крит. урона",
@@ -10400,8 +10332,7 @@ window.P5X_CHARACTERS = [
     "rarity": 5,
     "element": "",
     "role": "Навигатор",
-    "banner": "Ивентовый",
-    "version": "P5",
+    "banner": "version": "P5",
     "tags": [
       "100 Ур.",
       "Снятие защиты",
