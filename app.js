@@ -673,11 +673,11 @@ function openGuide(c, tab, ref) {
     );
     const trackHtml = tg("div", 'class="core100-track"',
       tg("span", 'style="font-size:12px;font-weight:900;color:#231f20"', "🧭 Шкала Ядра:") +
-      tg("span", 'class="core100-step lit"', c.id === "cherish" && mc.nodes[0] ? "LV1 • " + mc.nodes[0].name : "LV1 • Потенциал I") +
+      tg("span", 'class="core100-step lit"', "LV1 • Потенциал I") +
       tg("span", 'style="font-weight:900;color:#d92b3a"', "➔") +
-      tg("span", 'class="core100-step ' + (lv === 0 || lv >= 2 ? "lit" : "") + '"', c.id === "cherish" && mc.nodes[1] ? "LV2 • " + mc.nodes[1].name : "LV2 • Потенциал II") +
+      tg("span", 'class="core100-step ' + (lv === 0 || lv >= 2 ? "lit" : "") + '"', "LV2 • Потенциал II") +
       tg("span", 'style="font-weight:900;color:#d92b3a"', "➔") +
-      tg("span", 'class="core100-step ' + (lv === 0 || lv === 3 ? "lit" : "") + '"', c.id === "cherish" && mc.nodes[2] ? "LV3 • " + mc.nodes[2].name : "LV3 • Пик 100 ур. ★")
+      tg("span", 'class="core100-step ' + (lv === 0 || lv === 3 ? "lit" : "") + '"', "LV3 • Пик 100 ур. ★")
     );
     const nodesHtml = (mc.nodes || []).map((nd, idx) =>
       tg("div", 'class="core100-node"',
@@ -688,7 +688,7 @@ function openGuide(c, tab, ref) {
           tg("span", 'class="ritual-badge ' + (idx === 1 ? "passive" : "") + '"', lv ? ("Показан LV" + lv) : "LV1 / LV2 / LV3")
         ) +
         tg("div", 'class="skill-desc-body"', fmtCoreLvDesc(nd.desc, lv)) +
-        ((c.id === "cherish" && idx === 2) ? (
+        ((c.id === "cherish" && idx === 1) ? (
           '<div style="margin-top:12px;padding-top:10px;border-top:2px dashed #c8b89d">' +
             '<div style="font-size:12.5px;color:#5c4d3c;margin-bottom:8px;line-height:1.45;background:#fbf6e9;border:1.5px solid #d6c5a7;border-radius:8px;padding:8px 11px">' +
               '💡 <b>Как работает счётчик:</b> считаются <b>все накопленные за бой очки «Доблести» суммарно</b> (потраченные на «Сад обещаний» не сгорают из счётчика). На <b>A0</b> (трата по 4 очка) все 6 очков набираются к 4-му ходу, а на <b>A1+</b> (трата по 3 очка) — уже к <b>3-му ходу</b>.' +
