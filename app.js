@@ -687,7 +687,37 @@ function openGuide(c, tab, ref) {
           ) +
           tg("span", 'class="ritual-badge ' + (idx === 1 ? "passive" : "") + '"', lv ? ("Показан LV" + lv) : "LV1 / LV2 / LV3")
         ) +
-        tg("div", 'class="skill-desc-body"', fmtCoreLvDesc(nd.desc, lv))
+        tg("div", 'class="skill-desc-body"', fmtCoreLvDesc(nd.desc, lv)) +
+        ((c.id === "cherish" && idx === 2) ? (
+          '<div style="margin-top:12px;padding-top:10px;border-top:2px dashed #c8b89d">' +
+            '<div style="font-size:12.5px;color:#5c4d3c;margin-bottom:8px;line-height:1.45;background:#fbf6e9;border:1.5px solid #d6c5a7;border-radius:8px;padding:8px 11px">' +
+              '💡 <b>Как работает счётчик:</b> считаются <b>все накопленные за бой очки «Доблести» суммарно</b> (потраченные на «Сад обещаний» не сгорают из счётчика). На <b>A0</b> (трата по 4 очка) все 6 очков набираются к 4-му ходу, а на <b>A1+</b> (трата по 3 очка) — уже к <b>3-му ходу</b>.' +
+            '</div>' +
+            '<div style="overflow-x:auto">' +
+              '<table style="width:100%;border-collapse:collapse;font-size:12.5px;text-align:center;background:#fffdf7;border:2px solid #231f20;border-radius:8px;overflow:hidden">' +
+                '<thead>' +
+                  '<tr style="background:#231f20;color:#fff;font-weight:800">' +
+                    '<th style="padding:6px 8px">Сознание</th>' +
+                    '<th style="padding:6px 8px">Щиты (2 очка)</th>' +
+                    '<th style="padding:6px 8px">Атака отряда (2 очка)</th>' +
+                    '<th style="padding:6px 8px">Общий Amp (4 очка)</th>' +
+                    '<th style="padding:6px 8px">Лёд Amp (6 очков)</th>' +
+                    '<th style="padding:6px 8px;background:#d92b3a">Итого Amp Льду</th>' +
+                  '</tr>' +
+                '</thead>' +
+                '<tbody>' +
+                  '<tr style="border-bottom:1px solid #e2d6c0"><td style="padding:5px 8px;font-weight:900">A0</td><td>+20%</td><td>+30%</td><td>+10.0%</td><td>+10.0%</td><td style="font-weight:900;color:#b45309">+20.0%</td></tr>' +
+                  '<tr style="border-bottom:1px solid #e2d6c0;background:#fef9ec"><td style="padding:5px 8px;font-weight:900;color:#d92b3a">A1 ★</td><td>+22%</td><td>+33%</td><td>+11.5%</td><td>+11.5%</td><td style="font-weight:900;color:#d92b3a">+23.0%</td></tr>' +
+                  '<tr style="border-bottom:1px solid #e2d6c0"><td style="padding:5px 8px;font-weight:900">A2</td><td>+24%</td><td>+36%</td><td>+13.0%</td><td>+13.0%</td><td style="font-weight:900;color:#b45309">+26.0%</td></tr>' +
+                  '<tr style="border-bottom:1px solid #e2d6c0;background:#faf6ed"><td style="padding:5px 8px;font-weight:900">A3</td><td>+26%</td><td>+39%</td><td>+14.5%</td><td>+14.5%</td><td style="font-weight:900;color:#b45309">+29.0%</td></tr>' +
+                  '<tr style="border-bottom:1px solid #e2d6c0"><td style="padding:5px 8px;font-weight:900">A4</td><td>+28%</td><td>+42%</td><td>+16.0%</td><td>+16.0%</td><td style="font-weight:900;color:#b45309">+32.0%</td></tr>' +
+                  '<tr style="border-bottom:1px solid #e2d6c0;background:#faf6ed"><td style="padding:5px 8px;font-weight:900">A5</td><td>+30%</td><td>+45%</td><td>+17.5%</td><td>+17.5%</td><td style="font-weight:900;color:#b45309">+35.0%</td></tr>' +
+                  '<tr><td style="padding:5px 8px;font-weight:900">A6</td><td>+32%</td><td>+48%</td><td>+19.0%</td><td>+19.0%</td><td style="font-weight:900;color:#d92b3a">+38.0%</td></tr>' +
+                '</tbody>' +
+              '</table>' +
+            '</div>' +
+          '</div>'
+        ) : "")
       )
     ).join("");
     const STUB_CORE_IDS = new Set([]); const stubWarnHtml = STUB_CORE_IDS.has(c.id) ? tg("div", 'style="background:#ffe3e6;border:2px solid #d92b3a;border-radius:10px;padding:8px 12px;margin-bottom:10px;color:#9e1924;font-weight:900;font-size:13px"', "⚠️ НЕ РАБОТАЕТ — Временные цифры, ждём точные значения 100-го уровня из игры!") : "";
