@@ -2009,7 +2009,7 @@ window.ARAN_CUSTOM_TERMS = Object.assign(window.ARAN_CUSTOM_TERMS || {}, {
     var nodes = document.querySelectorAll("div, p, span");
     for (var i = 0; i < nodes.length; i++){
       var el = nodes[i];
-      if (el.children.length === 0 && (el.textContent || "").indexOf("Совместная клятва (Lv.24)") !== -1){
+      if (el.children.length === 0 && (el.textContent || "").trim() === "Совместная клятва (Lv.24)"){
         var card = el.closest("div[style*='border']") || el.parentElement;
         if (!card || card.querySelector("#masakiA0A6Table")) return;
 
@@ -2047,5 +2047,5 @@ window.ARAN_CUSTOM_TERMS = Object.assign(window.ARAN_CUSTOM_TERMS || {}, {
       }
     }
   }
-  setInterval(injectMasakiTable, 500);
+  setInterval(injectMasakiTable, 120);
 })();
