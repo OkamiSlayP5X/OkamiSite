@@ -707,7 +707,7 @@ function openGuide(c, tab, ref) {
                 '</thead>' +
                 '<tbody>' +
                   '<tr style="border-bottom:1px solid #e2d6c0"><td style="padding:5px 8px;font-weight:900">A0</td><td>+20%</td><td>+30%</td><td>+10.0%</td><td>+10.0%</td><td style="font-weight:900;color:#b45309">+20.0%</td></tr>' +
-                  '<tr style="border-bottom:1px solid #e2d6c0;background:#fef9ec"><td style="padding:5px 8px;font-weight:900;color:#d92b3a">A1 ★</td><td>+22%</td><td>+33%</td><td>+11.5%</td><td>+11.5%</td><td style="font-weight:900;color:#d92b3a">+23.0%</td></tr>' +
+                  '<tr style="border-bottom:1px solid #e2d6c0;background:#fef9ec"><td style="padding:5px 8px;font-weight:900;color:#d92b3a">A1</td><td>+22%</td><td>+33%</td><td>+11.5%</td><td>+11.5%</td><td style="font-weight:900;color:#d92b3a">+23.0%</td></tr>' +
                   '<tr style="border-bottom:1px solid #e2d6c0"><td style="padding:5px 8px;font-weight:900">A2</td><td>+24%</td><td>+36%</td><td>+13.0%</td><td>+13.0%</td><td style="font-weight:900;color:#b45309">+26.0%</td></tr>' +
                   '<tr style="border-bottom:1px solid #e2d6c0;background:#faf6ed"><td style="padding:5px 8px;font-weight:900">A3</td><td>+26%</td><td>+39%</td><td>+14.5%</td><td>+14.5%</td><td style="font-weight:900;color:#b45309">+29.0%</td></tr>' +
                   '<tr style="border-bottom:1px solid #e2d6c0"><td style="padding:5px 8px;font-weight:900">A4</td><td>+28%</td><td>+42%</td><td>+16.0%</td><td>+16.0%</td><td style="font-weight:900;color:#b45309">+32.0%</td></tr>' +
