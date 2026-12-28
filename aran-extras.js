@@ -2009,8 +2009,8 @@ window.ARAN_CUSTOM_TERMS = Object.assign(window.ARAN_CUSTOM_TERMS || {}, {
     var nodes = document.querySelectorAll("div, p, span");
     for (var i = 0; i < nodes.length; i++){
       var el = nodes[i];
-      if (el.children.length === 0 && (el.textContent || "").trim() === "Совместная клятва (Lv.24)"){
-        var card = el.closest("div[style*='border']") || el.parentElement;
+      if (el.children.length === 0 && (el.textContent || "").indexOf("Совместная клятва (Lv.24)") !== -1 && (el.textContent || "").indexOf("LV3") === -1){
+        var card = (el.parentElement && el.parentElement.parentElement && el.parentElement.parentElement.textContent.indexOf("Эффекты в зависимости") !== -1) ? el.parentElement.parentElement : (el.closest("div[style*='border']") || el.parentElement);
         if (!card || card.querySelector("#masakiA0A6Table")) return;
 
         var wrap = document.createElement("div");
